@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asistente de Air Fryer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #163430;
+    --paper: #FBF3E3;
+    --paper-2: #F2E7CE;
+    --ink: #1F2421;
+    --ink-soft: #4A5350;
+    --chili: #D6572B;
+    --chili-dark: #A63F1D;
+    --corn: #E9A722;
+    --sage: #6E8B5A;
+    --sage-dark: #445A34;
+    --line: rgba(31,36,33,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(233,167,34,0.10), transparent 40%),
+      radial-gradient(circle at 90% 85%, rgba(214,87,43,0.10), transparent 45%);
+    font-family:'Work Sans', sans-serif;
+    color: var(--ink);
+    padding: 32px 16px 64px;
+  }
+  .wrap{max-width: 880px; margin: 0 auto;}
+  header{text-align:center; margin-bottom: 20px;}
+  .eyebrow{
+    color: var(--corn);
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 40px;
+    color: var(--paper);
+    margin: 0 0 10px;
+    line-height:1.08;
+  }
+  h1 em{ font-style:italic; color: var(--corn); font-weight:400;}
+  header p{
+    color: rgba(251,243,227,0.72);
+    font-size:15.5px;
+    max-width: 540px;
+    margin: 0 auto;
+    line-height:1.55;
+  }
+  .stat-strip{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    margin: 18px 0 6px;
+    flex-wrap:wrap;
+  }
+  .stat-pill{
+    font-size:12.5px;
+    color: rgba(251,243,227,0.85);
+    background: rgba(251,243,227,0.08);
+    border: 1px solid rgba(251,243,227,0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .stat-pill b{ color: var(--corn); font-weight:600;}
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin: 26px 0 22px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(251,243,227,0.25);
+    background: transparent;
+    color: rgba(251,243,227,0.75);
+    cursor:pointer;
+    transition: all .18s ease;
+  }
+  .tab-btn.active{
+    background: var(--chili);
+    border-color: var(--chili);
+    color: var(--paper);
+  }
+  .tab-btn:hover:not(.active){ border-color: var(--corn); color: var(--paper);}
+
+  .panel{ display:none; }
+  .panel.active{ display:block; }
+
+  .card{
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 26px 26px 24px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+  }
+
+  label.field-label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color: var(--sage-dark);
+    margin-bottom:8px;
+  }
+  textarea, input[type=text]{
+    width:100%;
+    font-family:'Work Sans', sans-serif;
+    font-size:15.5px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fffdf8;
+    color: var(--ink);
+    resize: vertical;
+  }
+  textarea:focus, input[type=text]:focus{
+    outline:none;
+    border-color: var(--chili);
+  }
+  .hint{ font-size:13px; color: var(--ink-soft); margin-top:8px; line-height:1.5;}
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .chip{
+    font-size:13px;
+    padding:6px 13px;
+    border-radius:999px;
+    background: var(--paper-2);
+    border:1px solid var(--line);
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+  .chip:hover{ border-color: var(--sage); color: var(--sage-dark);}
+
+  .go-btn{
+    margin-top:18px;
+    width:100%;
+    font-family:'Work Sans', sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    padding: 14px;
+    border-radius:12px;
+    border:none;
+    background: var(--chili);
+    color: var(--paper);
+    cursor:pointer;
+    letter-spacing:.02em;
+  }
+  .go-btn:hover{ background: var(--chili-dark); }
+
+  .filter-row{ display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;}
+  .filter-chip{
+    font-size:12.5px;
+    padding:5px 12px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:#fffdf8;
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+  .filter-chip.on{ background: var(--sage); border-color: var(--sage); color: #fff;}
+
+  .result-banner{
+    font-family:'Fraunces', serif;
+    font-size: 22px;
+    font-weight:600;
+    color: var(--paper);
+    margin: 30px 2px 6px;
+  }
+  .result-sub{
+    color: rgba(251,243,227,0.68);
+    font-size:13.5px;
+    margin: 0 2px 14px;
+  }
+  .result-banner span{ color: var(--corn); }
+
+  .recipe-list{ display:flex; flex-direction:column; gap:14px; }
+
+  .recipe-card{
+    background: var(--paper);
+    border-radius:16px;
+    padding: 18px 20px;
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  }
+  .dial{
+    flex-shrink:0;
+    width:64px;height:64px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:15px;
+  }
+  .dial-inner{
+    width:50px;height:50px;
+    border-radius:50%;
+    background: var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+    line-height:1;
+  }
+  .dial-inner b{ font-size:15px; }
+  .dial-inner small{ font-size:8.5px; color: var(--ink-soft); font-weight:400; letter-spacing:.02em;}
+
+  .recipe-body{ flex:1; min-width:0; }
+  .recipe-title-row{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .recipe-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:18.5px;
+    margin:0;
+  }
+  .recipe-meta{
+    font-size:12.5px;
+    color: var(--ink-soft);
+    white-space:nowrap;
+  }
+  .tag-row{ display:flex; gap:6px; flex-wrap:wrap; margin: 6px 0 10px;}
+  .tag{
+    font-size:11.5px;
+    font-weight:600;
+    padding:3px 9px;
+    border-radius:999px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .tag-book{ background:#E6E0CF; color:#5B5236;}
+  .tag-cat{ background: var(--paper-2); color: var(--sage-dark); }
+  .have-list, .miss-list{ font-size:13.5px; line-height:1.6; margin: 2px 0;}
+  .have-list b, .miss-list b{ font-weight:600; }
+  .ok-word{ color: var(--sage-dark); }
+  .miss-word{ color: var(--chili-dark); }
+  .why{
+    margin-top:8px;
+    font-size:13.5px;
+    color: var(--ink-soft);
+    line-height:1.55;
+    font-style:italic;
+  }
+
+  .recipe-toggle-btn{
+    margin-top:12px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    padding: 8px 16px;
+    border-radius:999px;
+    border: 1.5px solid var(--sage);
+    background: transparent;
+    color: var(--sage-dark);
+    cursor:pointer;
+  }
+  .recipe-toggle-btn:hover{ background: var(--sage); color:#fff; }
+  .full-recipe-slot{ margin-top:0; }
+  .full-recipe-slot.open{ margin-top:14px; }
+  .full-recipe{
+    background: var(--paper-2);
+    border-radius:14px;
+    padding:16px 18px;
+  }
+  .full-recipe-col h4{
+    margin:0 0 8px;
+    font-family:'Fraunces', serif;
+    font-size:15px;
+    font-weight:600;
+    color: var(--sage-dark);
+  }
+  .full-ing-list{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.75; }
+  .full-steps-list{ margin:0; padding-left:20px; font-size:13.5px; line-height:1.7; }
+  .full-steps-list li{ margin-bottom:8px; }
+  .full-tip{
+    margin-top:12px;
+    font-size:13px;
+    color: var(--ink-soft);
+    line-height:1.55;
+    font-style:italic;
+    border-top: 1px solid var(--line);
+    padding-top:10px;
+  }
+
+  .servings-adjust{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius:12px;
+    padding: 10px 14px;
+    margin-bottom:16px;
+  }
+  .servings-label{
+    font-size:13px;
+    font-weight:600;
+    color: var(--sage-dark);
+  }
+  .servings-stepper{
+    display:flex;
+    align-items:center;
+    gap:0;
+    border: 1.5px solid var(--sage);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .servings-stepper button{
+    width:30px;height:30px;
+    border:none;
+    background: var(--paper-2);
+    color: var(--sage-dark);
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    line-height:1;
+  }
+  .servings-stepper button:hover{ background: var(--sage); color:#fff; }
+  .servings-stepper input{
+    width:44px;
+    text-align:center;
+    border:none;
+    padding:6px 0;
+    font-size:14px;
+    font-weight:600;
+    background:#fff;
+    -moz-appearance: textfield;
+  }
+  .servings-stepper input::-webkit-outer-spin-button,
+  .servings-stepper input::-webkit-inner-spin-button{
+    -webkit-appearance:none; margin:0;
+  }
+  .servings-note{ font-size:12px; color: var(--ink-soft); }
+  .scaled-badge{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:600;
+    text-transform:none;
+    background: var(--corn);
+    color:#4A2E00;
+    padding:2px 9px;
+    border-radius:999px;
+    margin-left:6px;
+    vertical-align:middle;
+  }
+  .scale-disclaimer{
+    margin-top:14px;
+    font-size:12.5px;
+    color: var(--ink-soft);
+    font-style:italic;
+    border-top: 1px solid var(--line);
+    padding-top:10px;
+  }
+  .full-recipe-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:20px;
+  }
+
+  .empty-msg{
+    color: rgba(251,243,227,0.7);
+    text-align:center;
+    padding: 30px 10px;
+    font-size:14.5px;
+  }
+
+  .shop-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .shop-cat{
+    background: var(--paper-2);
+    border-radius:14px;
+    padding: 14px 16px;
+  }
+  .shop-cat h4{
+    margin:0 0 8px;
+    font-family:'Fraunces', serif;
+    font-size:15px;
+    font-weight:600;
+    color: var(--sage-dark);
+  }
+  .shop-cat ul{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.7;}
+  .shop-cat.empty{ opacity:0.4; }
+
+  .match-search-list{
+    display:flex; flex-direction:column; gap:10px; margin-top:14px;
+  }
+  .match-item{
+    background:#fffdf8;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding: 12px 14px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+  .match-item:hover{ border-color: var(--chili); }
+  .match-item.selected{ border-color: var(--chili); background: #fff1ea; }
+  .match-item-name{ font-weight:600; font-size:14.5px;}
+  .match-item-meta{ font-size:12px; color:var(--ink-soft);}
+
+  footer{
+    text-align:center;
+    margin-top:38px;
+    color: rgba(251,243,227,0.45);
+    font-size:12.5px;
+  }
+
+  @media (max-width:520px){
+    h1{ font-size:30px; }
+    .recipe-card{ flex-direction:column; }
+    .recipe-title-row{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Cocina de mercado &middot; Recetarios cargados completos</div>
+    <h1>Tu <em>air fryer</em>,<br>bien acompañada.</h1>
+    <p>Base de conocimiento completa de tus 4 recetarios: te digo qué puedes cocinar hoy (aunque no tengas todo) o qué te falta comprar para un plato puntual.</p>
+    <div class="stat-strip">
+      <span class="stat-pill"><b>50</b> · 50 Recetas para tu Air Fryer</span>
+      <span class="stat-pill"><b>41</b> · 50 Recetas de 20 minutos</span>
+      <span class="stat-pill"><b>30</b> · 30 Recetas Fitness</span>
+      <span class="stat-pill"><b>20</b> · Marinados y Salsas</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="have">Tengo estos ingredientes</button>
+    <button class="tab-btn" data-tab="want">Quiero comer algo específico</button>
+  </div>
+
+  <div id="panel-have" class="panel active">
+    <div class="card">
+      <label class="field-label">¿Qué tienes en casa?</label>
+      <textarea id="have-input" rows="3" placeholder="Ej: pechuga de pollo, limón, ajo, cebolla, pimiento rojo, huevos, queso"></textarea>
+      <div class="hint">Sepáralos por comas. No necesitas tener todos los ingredientes de una receta — te muestro las mejores opciones aunque falten algunos.</div>
+      <div class="chip-row" id="quick-chips"></div>
+      <label class="field-label" style="margin-top:16px;">Tipo de comida</label>
+      <div class="filter-row" id="have-filter-row"></div>
+      <button class="go-btn" onclick="runHaveSearch()">Ver qué puedo cocinar</button>
+    </div>
+    <div id="have-results"></div>
+  </div>
+
+  <div id="panel-want" class="panel">
+    <div class="card">
+      <label class="field-label">¿Qué se te antoja?</label>
+      <input type="text" id="want-input" placeholder="Ej: pollo teriyaki, tacos de pescado, brownies">
+      <div class="hint">Escribe el nombre del plato o un ingrediente principal (pollo, camarones, papa, postre...).</div>
+      <label class="field-label" style="margin-top:16px;">Tipo de comida</label>
+      <div class="filter-row" id="want-filter-row"></div>
+      <button class="go-btn" onclick="runWantSearch()">Buscar receta</button>
+    </div>
+    <div id="want-results"></div>
+  </div>
+
+  <footer>Base de datos construida a partir de los 4 PDFs cargados en este proyecto — 141 preparaciones en total.</footer>
+</div>
+
+<script>
+const STAPLES = ["sal","pimienta","aceite","aceite de oliva","aceite vegetal","aceite en spray","aceite en aerosol","agua","azucar","azúcar","pimienta negra","pimienta blanca"];
+
+function norm(s){
+  return s.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function singularize(tok){
+  if(tok.length>4 && tok.endsWith("es")) return tok.slice(0,-2);
+  if(tok.length>3 && tok.endsWith("s")) return tok.slice(0,-1);
+  return tok;
+}
+const SYNONYMS = { "aguacate":"palta" };
+function applySynonym(tok){
+  return SYNONYMS[tok] || tok;
+}
+function tokens(s){
+  return norm(s).split(" ").filter(w=>w.length>2).map(singularize).map(applySynonym);
+}
+
+const CAT_LABEL = {P:"Proteínas", V:"Verduras", F:"Frutas", L:"Lácteos", C:"Condimentos", O:"Otros"};
+
+const RECIPES = [
+{id:1,name:"Papas fritas perfectas",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:25,diff:"Fácil",ing:[{n:"papa",c:"V"},{n:"aceite de oliva",c:"C"},{n:"sal gruesa",c:"C"},{n:"ajo en polvo",c:"C"},{n:"pimenton en polvo",c:"C"}],fullIng:["4 papas pastusa o R12 medianas", "1 cda de aceite de oliva o vegetal", "Sal gruesa", "Ajo en polvo al gusto", "Pimentón en polvo opcional"],steps:["Pela y corta las papas en bastones uniformes de 1 cm. Remoja en agua fría 30 minutos — este paso es el secreto del crujiente.", "Seca completamente con papel absorbente. Mezcla con el aceite, la sal y el ajo.", "Cocina a 200°C por 15 minutos, sacude bien la canasta.", "Cocina 10 minutos más hasta doradas y crujientes. Sirve de inmediato."],tipText:"El remojo en agua fría elimina el almidón superficial — es lo que hace que queden crujientes por fuera y suaves por dentro, como las de restaurante."},
+{id:2,name:"Deditos de queso costeño",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:10,diff:"Medio",ing:[{n:"queso costeño",c:"L"},{n:"huevos",c:"P"},{n:"pan rallado",c:"O"},{n:"ajo en polvo",c:"C"},{n:"aceite en spray",c:"C"},{n:"hogao",c:"C"}],fullIng:["200g de queso costeño o queso blanco firme", "2 huevos batidos", "80g de pan rallado o panko", "1 cdta de ajo en polvo", "Aceite en spray Hogao o salsa de tomate para servir"],steps:["Corta el queso en bastones de 1 cm de grosor.", "Pasa cada bastón por huevo batido y luego por el pan rallado mezclado con ajo. Repite una vez más para doble cobertura.", "Congela 15 minutos antes de cocinar — evita que el queso se derrita antes de dorarse.", "Rocía con spray y cocina a 200°C por 8-10 minutos hasta dorados."],tipText:"El paso del congelador es clave — sin él el queso se escapa antes de que la cobertura dore. No te lo saltes."},
+{id:3,name:"Empanadas de pipián",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:20,diff:"Medio",ing:[{n:"masa de maiz",c:"O"},{n:"papa",c:"V"},{n:"mani",c:"O"},{n:"aceite en spray",c:"C"},{n:"aji",c:"C"}],fullIng:["8 empanadas de masa de maíz rellenas de pipián (papa y maní)", "Aceite en spray Ají o hogao para acompañar"],steps:["Forma las empanadas con el relleno de pipián bien selladas.", "Rocía generosamente con aceite en spray por ambos lados.", "Cocina a 190°C por 10 minutos, voltea con cuidado.", "Cocina 8-10 minutos más hasta que la masa esté dorada y crujiente."],tipText:"Las empanadas del air fryer quedan con una textura diferente a las fritas — más crujiente y uniforme, sin el exceso de grasa. El sellado perfecto de los bordes evita que se abran."},
+{id:4,name:"Alitas de pollo buffalo",book:"50 Recetas Air Fryer",cat:"Pollo",servings:3,time:25,diff:"Fácil",ing:[{n:"alitas de pollo",c:"P"},{n:"aceite en spray",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"salsa picante",c:"C"},{n:"mantequilla",c:"L"},{n:"vinagre",c:"C"}],fullIng:["500g de alitas de pollo", "Aceite en spray", "Sal y", "pimienta", "Salsa buffalo: 4 cdas de", "salsa picante, 2 cdas de mantequil la derretida", "1 cdta de", "vinagre"],steps:["Seca las alitas muy bien con papel absorbente. Sazona con sal y pimienta.", "Rocía con spray. Cocina a 200°C por 12 minutos, voltea.", "Cocina 12 minutos más hasta piel crujiente.", "Mezcla los ingredientes de la salsa buffalo y baña las alitas calientes. Sirve de inmediato."],tipText:"Para crujiente máximo, guarda las alitas sin cubrir en la nevera 1 hora antes de cocinar — la piel se deshidrata y el resultado es espectacular."},
+{id:5,name:"Tostones con hogao",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:20,diff:"Fácil",ing:[{n:"platano verde",c:"V"},{n:"aceite en spray",c:"C"},{n:"sal",c:"C"},{n:"hogao",c:"C"}],fullIng:["2 plátanos verdes", "Aceite en spray", "Sal al gusto Hogao casero para servir (cebolla larga, tomate chonto, ajo, comino)"],steps:["Pela los plátanos y corta en rodajas de 2 cm. Rocía con spray y cocina a 190°C por 8 minutos.", "Retira y aplasta cada rodaja con un vaso o tostonera hasta 5 mm de grosor.", "Rocía nuevamente con spray y devuelve al air fryer.", "Cocina 8-10 minutos más hasta dorados y crujientes. Sirve con hogao caliente."],tipText:"El doble paso de cocción es lo que los hace tostones de verdad — primero se cocinan, luego se aplastan, luego se doran. No hay atajo."},
+{id:6,name:"Yuca frita crujiente",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:25,diff:"Fácil",ing:[{n:"yuca",c:"V"},{n:"aceite",c:"C"},{n:"sal gruesa",c:"C"},{n:"ajo en polvo",c:"C"},{n:"salsa rosada",c:"C"}],fullIng:["400g de yuca cocida y fría (del día anterior funciona mejor)", "1 cda de aceite", "Sal gruesa", "Ajo en polvo", "Salsa rosada o suero costeño para acompañar"],steps:["Corta la yuca cocida en bastones gruesos, retira el hilo central.", "Mezcla con el aceite, la sal y el ajo en polvo.", "Cocina a 200°C por 12 minutos, sacude bien.", "Cocina 10-12 minutos más hasta bordes dorados y crujientes."],tipText:"La yuca del día anterior funciona mejor que la recién cocida — tiene menos humedad y dora mucho más fácil. Cocina yuca de más a propósito."},
+{id:7,name:"Chicharrón de cerdo crujiente",book:"50 Recetas Air Fryer",cat:"Carnes",servings:4,time:30,diff:"Medio",ing:[{n:"panceta de cerdo",c:"P"},{n:"sal gruesa",c:"C"},{n:"ajo en polvo",c:"C"},{n:"comino",c:"C"},{n:"limon",c:"F"}],fullIng:["400g de tocino o panceta de cerdo con piel en trozos", "Sal gruesa", "Ajo en polvo", "Comino al gusto", "Limón para servir"],steps:["Seca muy bien la piel del cerdo con papel absorbente. Sazona generosamente.", "Cocina a 180°C por 15 minutos para que la grasa se rinda.", "Sube la temperatura a 200°C y cocina 15 minutos más hasta que la piel reviente y quede crujiente.", "Escurre el exceso de grasa y sirve con limón."],tipText:"La clave del chicharrón perfecto es cocinar primero a temperatura baja para derretir la grasa, y luego subir el calor para inflar y dorar la piel."},
+{id:8,name:"Croquetas de papa y queso",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:20,diff:"Medio",ing:[{n:"pure de papa",c:"V"},{n:"queso mozzarella",c:"L"},{n:"huevo",c:"P"},{n:"pan rallado",c:"O"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"nuez moscada",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["300g de puré de papa espeso", "80g de queso mozarela en cubos pequeños", "1 huevo", "80g de pan rallado", "Sal, pimienta y nuez moscada", "Aceite en spray"],steps:["Mezcla el puré con sal, pimienta y nuez moscada. Refrigera 30 minutos.", "Forma cilindros con el puré, coloca un cubo de queso en el centro y cierra bien.", "Pasa por huevo batido y luego por pan rallado.", "Rocía con spray y cocina a 195°C por 15-18 minutos hasta doradas."],tipText:"El puré debe estar bien espeso y frío — si está aguado o caliente las croquetas se desarman en el air fryer antes de dorarse."},
+{id:9,name:"Calamares apanados",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:3,time:12,diff:"Medio",ing:[{n:"calamar",c:"P"},{n:"huevos",c:"P"},{n:"harina",c:"O"},{n:"panko",c:"O"},{n:"aceite en spray",c:"C"},{n:"limon",c:"F"},{n:"salsa tartara",c:"C"}],fullIng:["300g de anillos de calamar", "2 huevos batidos", "100g de harina sazonada con sal, pimienta y ajo", "80g de panko o pan rallado fino", "Aceite en spray", "Limón y salsa tártara para servir"],steps:["Seca los calamares muy bien. Pasa por harina, luego huevo, luego panko.", "Rocía con spray generosamente por todos los lados.", "Cocina a 200°C por 6 minutos, voltea con cuidado.", "Cocina 5-6 minutos más hasta dorados. Sirve con limón de inmediato."],tipText:"Los calamares se cocinan muy rápido — más de 12 minutos totales y quedan gomosos. El punto exacto es cuando el panko está dorado."},
+{id:10,name:"Arepa de chócolo rellena",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:15,diff:"Fácil",ing:[{n:"arepa de chocolo",c:"O"},{n:"queso mozzarella",c:"L"},{n:"bocadillo",c:"C"}],fullIng:["4 arepas de chócolo medianas", "100g de", "queso mozarela o queso campesin o", "50g de bocadillo en tiras", "Aceite en spray"],steps:["Abre cada arepa por la mitad sin separar completamente.", "Rellena con el queso y el bocadillo.", "Cierra bien y rocía con spray por ambos lados.", "Cocina a 185°C por 8-10 minutos volteando a la mitad hasta que el queso se derrita y la arepa esté dorada."],tipText:"La combinación queso-bocadillo es el dulce y salado más icónico de la cocina colombiana. En air fryer el queso se derrite perfecto sin que la arepa se seque."},
+{id:11,name:"Pollo entero estilo rotisserie",book:"50 Recetas Air Fryer",cat:"Pollo",servings:6,time:60,diff:"Medio",ing:[{n:"pollo entero",c:"P"},{n:"aceite de oliva",c:"C"},{n:"paprika",c:"C"},{n:"ajo en polvo",c:"C"},{n:"cebolla en polvo",c:"C"},{n:"tomillo",c:"C"},{n:"romero",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"limon",c:"F"}],fullIng:["1 pollo entero de 1.2 kg", "1 cda de aceite de oliva", "1 cdta de paprika ahumada", "1 cdta de ajo en polvo", "1 cdta de cebolla en", "polvo", "Tomillo, romero, sal y", "pimienta", "1 limón para el interior"],steps:["Seca el pollo completamente por dentro y por fuera. Mezcla el aceite con todas las especias.", "Frota la mezcla por todo el pollo incluyendo debajo de la piel de la pechuga.", "Coloca el limón cortado dentro del pollo. Cocina a 180°C con la pechuga hacia abajo 30 minutos.", "Voltea y cocina 30 minutos más hasta piel dorada y temperatura interna de 74°C."],tipText:"Empezar con la pechuga hacia abajo es el truco — los jugos fluyen hacia la parte más magra y cuando se voltea queda jugosa. La piel de arriba dora perfecto al final."},
+{id:12,name:"Chuletas de cerdo con ajo y limón",book:"50 Recetas Air Fryer",cat:"Carnes",servings:2,time:16,diff:"Fácil",ing:[{n:"chuletas de cerdo",c:"P"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"tomillo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["2 chuletas de cerdo de 200g c/u (mínimo 2 cm de grosor)", "3 dientes de ajo machacados", "Jugo de 1 limón", "1 cdta de tomillo", "Sal y pimienta negra", "Aceite en spray"],steps:["Marina las chuletas en ajo, limón, tomillo, sal y pimienta mínimo 30 minutos.", "Seca el exceso de marinada con papel antes de cocinar.", "Rocía con spray y cocina a 195°C por 8 minutos.", "Voltea y cocina 8 minutos más. Temperatura interna: 63°C. Reposa 3 minutos."],tipText:"Las chuletas delgadas se secan en segundos en air fryer — elige siempre de mínimo 2 cm de grosor. El marinado compensa la falta de hueso."},
+{id:13,name:"Hamburguesa clásica de res",book:"50 Recetas Air Fryer",cat:"Carnes",servings:2,time:12,diff:"Fácil",ing:[{n:"carne molida",c:"P"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"queso",c:"L"},{n:"pan de hamburguesa",c:"O"},{n:"lechuga",c:"V"},{n:"tomate",c:"V"},{n:"cebolla",c:"V"}],fullIng:["400g de carne molida", "80/20", "Sal gruesa y", "pimienta negra", "2 rebanadas de queso americano o mozarela Pan para hamburgues a Lechuga", "tomate", "cebolla y salsas al gusto"],steps:["Forma 2 hamburguesas sin amasar demasiado — eso las endurece. Haz un hueco en el centro de cada una.", "Sazona generosamente con sal gruesa y pimienta.", "Cocina a 190°C por 6 minutos. Voltea, agrega el queso y cocina 5-6 minutos más.", "Reposa 2 minutos. Arma con los acompañamientos."],tipText:"El hueco en el centro evita que la hamburguesa se abombe durante la cocción — queda plana y se cocina parejo de borde a borde."},
+{id:14,name:"Pechuga rellena de jamón y queso",book:"50 Recetas Air Fryer",cat:"Pollo",servings:2,time:22,diff:"Medio",ing:[{n:"pechuga de pollo",c:"P"},{n:"jamon",c:"P"},{n:"queso mozzarella",c:"L"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"ajo en polvo",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["2 pechugas grandes de pollo", "4 lonjas de jamón", "80g de queso mozarela en lonjas", "Sal, pimienta, ajo en polvo Palillos de madera", "Aceite en spray"],steps:["Abre cada pechuga en mariposa sin cortar del todo. Aplana ligeramente.", "Rellena con el jamón y el queso. Cierra y asegura con palillos.", "Sazona el exterior con sal, pimienta y ajo. Rocía con spray.", "Cocina a 185°C por 22 minutos hasta temperatura interna de 74°C."],tipText:"Asegura bien los palillos en diagonal — así la pechuga no se abre durante la cocción y el relleno queda completamente dentro."},
+{id:15,name:"Costillas BBQ",book:"50 Recetas Air Fryer",cat:"Carnes",servings:4,time:35,diff:"Medio",ing:[{n:"costillas de cerdo",c:"P"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"paprika",c:"C"},{n:"ajo en polvo",c:"C"},{n:"salsa bbq",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["600g de costillas de cerdo individuales", "Sal, pimienta, paprika y ajo en polvo", "4 cdas de salsa BBQ (comercial o casera)", "Aceite en spray"],steps:["Sazona las costillas generosamente con sal, pimienta, paprika y ajo.", "Cocina a 180°C por 20 minutos volteando a mitad.", "Pinta con la salsa BBQ generosamente por todos los lados.", "Cocina 15 minutos más hasta que la salsa caramelice y las costillas estén tiernas."],tipText:"La salsa BBQ va al final — si la pones desde el principio se quema por el azúcar antes de que las costillas estén listas."},
+{id:16,name:"Bistec apanado estilo milanesa",book:"50 Recetas Air Fryer",cat:"Carnes",servings:2,time:14,diff:"Medio",ing:[{n:"bistec de res",c:"P"},{n:"huevos",c:"P"},{n:"pan rallado",c:"O"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"ajo en polvo",c:"C"},{n:"aceite en spray",c:"C"},{n:"limon",c:"F"}],fullIng:["2 bisteces de res delgados (150g c/u), aplanados", "2 huevos batidos", "100g de pan rallado sazonado", "Sal, pimienta y ajo en polvo", "Aceite en spray", "Limón para servir"],steps:["Sazona los bisteces con sal, pimienta y ajo. Pasa por huevo y luego por pan rallado presionando bien.", "Rocía con spray generosamente por ambos lados.", "Cocina a 200°C por 7 minutos.", "Voltea con cuidado y cocina 6-7 minutos más hasta cobertura dorada. Sirve con limón."],tipText:"Para que el apanado no se desprenda, deja reposar los bisteces apanados 5 minutos en nevera antes de cocinar — el pan rallado se adhiere mejor."},
+{id:17,name:"Alitas teriyaki",book:"50 Recetas Air Fryer",cat:"Pollo",servings:3,time:25,diff:"Medio",ing:[{n:"alitas de pollo",c:"P"},{n:"salsa de soja",c:"C"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"maicena",c:"C"},{n:"sesamo",c:"C"},{n:"cebollin",c:"V"}],fullIng:["500g de alitas de pollo", "3 cdas de soja baja en sodio", "1 cda de miel", "1 cdta de jengibre rallado", "1 diente de ajo", "1 cdta de maicena", "Sésamo y cebollín para decorar"],steps:["Seca las alitas y cocina a 200°C por 12 minutos. Voltea y cocina 10 minutos más.", "Mientras tanto cocina la salsa teriyaki en olla pequeña hasta espesar.", "Baña las alitas en la salsa teriyaki caliente.", "Devuelve al air fryer 3 minutos para que la salsa caramelice."],tipText:"El paso final de 3 minutos con la salsa puesta hace que la salsa se adhiera y caramelice — queda como las alitas de restaurante asiático."},
+{id:18,name:"Lomo de cerdo con mostaza y panela",book:"50 Recetas Air Fryer",cat:"Carnes",servings:4,time:25,diff:"Medio",ing:[{n:"lomo de cerdo",c:"P"},{n:"mostaza",c:"C"},{n:"panela",c:"C"},{n:"tomillo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["600g de lomo de cerdo magro", "2 cdas de mostaza Dijon", "1 cda de panela raspada o miel", "1 cdta de tomillo", "Sal y pimienta", "Aceite en spray"],steps:["Mezcla la mostaza con la panela y el tomillo formando un glaseado.", "Cubre todo el lomo con la mezcla y marina 20 minutos.", "Cocina a 185°C por 12 minutos.", "Voltea, aplica más glaseado y cocina 12 minutos más. Temperatura interna 63°C. Reposa 5 minutos antes de cortar."],tipText:"La panela en el glaseado carameliza durante la cocción y forma una costra dulce-salada que es exactamente lo que hace especial este plato."},
+{id:19,name:"Pollo al curry colombiano",book:"50 Recetas Air Fryer",cat:"Pollo",servings:4,time:22,diff:"Medio",ing:[{n:"muslos de pollo",c:"P"},{n:"curry en polvo",c:"C"},{n:"curcuma",c:"C"},{n:"yogur natural",c:"L"},{n:"ajo",c:"V"},{n:"jengibre en polvo",c:"C"},{n:"sal",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["500g de muslos de pollo sin piel en trozos", "2 cdas de curry en", "polvo", "1 cdta de cúrcuma", "150g de yogur natural", "2 dientes de ajo", "1 cdta de jengibre en", "polvo", "Sal y aceite en spray"],steps:["Mezcla el yogur con el curry, la cúrcuma, el ajo, el jengibre y la sal.", "Marina el pollo mínimo 2 horas — overnight es ideal.", "Rocía con spray y cocina a 190°C por 12 minutos. Voltea.", "Cocina 10 minutos más hasta bordes dorados. Sirve con arroz blanco."],tipText:"El yogur en la marinada ablanda el pollo y crea la costra característica durante la cocción. Es el mismo principio del tandoori indio."},
+{id:20,name:"Pernil de cerdo crujiente",book:"50 Recetas Air Fryer",cat:"Carnes",servings:6,time:45,diff:"Medio",ing:[{n:"pernil de cerdo",c:"P"},{n:"ajo",c:"V"},{n:"naranja",c:"F"},{n:"comino",c:"C"},{n:"oregano",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["800g de pernil de cerdo con piel en trozos grandes", "4 dientes de ajo", "Jugo de 1 naranja", "1 cdta de comino", "Orégano, sal y pimienta", "Aceite en spray"],steps:["Marina el pernil en ajo machacado, naranja, comino, orégano, sal y pimienta mínimo 4 horas.", "Seca bien el exceso de marinada. Rocía con spray.", "Cocina a 180°C por 25 minutos, voltea y cocina 20 minutos más.", "Sube a 200°C los últimos 5 minutos para que la piel quede completamente crujiente."],tipText:"La naranja en la marinada ablanda las fibras del cerdo naturalmente — el pernil queda jugoso por dentro aunque la piel esté completamente crujiente por fuera."},
+{id:21,name:"Deditos de pollo estilo KFC",book:"50 Recetas Air Fryer",cat:"Pollo",servings:3,time:18,diff:"Medio",ing:[{n:"pechuga de pollo",c:"P"},{n:"huevos",c:"P"},{n:"harina de trigo",c:"O"},{n:"pan rallado",c:"O"},{n:"paprika",c:"C"},{n:"ajo en polvo",c:"C"},{n:"cebolla en polvo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["400g de pechuga de pollo en tiras", "2 huevos batidos", "100g de harina de trigo", "80g de pan rallado o panko", "1 cdta de paprika, ajo en polvo, cebolla en polvo", "Sal y pimienta", "Aceite en spray"],steps:["Sazona el pollo. Pasa por harina, luego huevo, luego pan rallado mezclado con las especias.", "Refrigera 10 minutos antes de cocinar.", "Rocía con spray y cocina a 200°C por 9 minutos.", "Voltea, rocía nuevamente y cocina 8 minutos más. Sirve con salsa de tu elección."],tipText:"La doble cobertura — harina más pan rallado — es lo que da la textura gruesa y crujiente característica. Con solo pan rallado no se logra el mismo efecto."},
+{id:22,name:"Carne desmechada para arepas",book:"50 Recetas Air Fryer",cat:"Carnes",servings:4,time:20,diff:"Fácil",ing:[{n:"carne de res",c:"P"},{n:"hogao",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"color",c:"C"},{n:"aceite en spray",c:"C"},{n:"arepas",c:"O"}],fullIng:["400g de carne de res cocida y desmechada", "1 taza de hogao (cebolla larga, tomate", "ajo, comino)", "Sal, pimienta y color al gusto", "Aceite en spray Arepas para servir"],steps:["Mezcla la carne desmechada con el hogao, sal, pimienta y color.", "Extiende en la canasta del air fryer en capa delgada.", "Cocina a 200°C por 10 minutos, remueve bien.", "Cocina 10 minutos más hasta que los bordes estén dorados y caramelizados. Sirve sobre arepas."],tipText:"El air fryer hace algo que la sartén no logra igual — dora y carameliza la carne desmechada por todos los lados simultáneamente, concentrando el sabor."},
+{id:23,name:"Camarones al ajillo",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:3,time:8,diff:"Fácil",ing:[{n:"camarones",c:"P"},{n:"ajo",c:"V"},{n:"mantequilla",c:"L"},{n:"chile en hojuelas",c:"C"},{n:"limon",c:"F"},{n:"perejil",c:"V"},{n:"sal",c:"C"}],fullIng:["400g de camarones grandes pelados", "4 dientes de ajo picados", "1 cda de mantequilla", "Chile en hojuelas al gusto", "Jugo de 1 limón", "Perejil fresco y sal"],steps:["Mezcla los camarones con el ajo, la mantequilla derretida, el chile y la sal.", "Coloca en una sola capa en la canasta.", "Cocina a 200°C por 4 minutos, sacude la canasta.", "Cocina 4 minutos más. Termina con limón y perejil."],tipText:"8 minutos es el límite. Rosados y enrollados significa listos. Un minuto más y quedan gomosos sin remedio."},
+{id:24,name:"Salmón con mantequilla y eneldo",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:2,time:12,diff:"Fácil",ing:[{n:"salmon",c:"P"},{n:"mantequilla",c:"L"},{n:"eneldo",c:"C"},{n:"limon",c:"F"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 filetes de salmón de", "200g c/u", "1 cda de mantequilla derretida Eneldo fresco o seco", "Jugo de 1 limón", "Sal y pimienta Rodajas de limón para servir"],steps:["Sazona el salmón con sal y pimienta. Unta la mantequilla derretida sobre la parte superior.", "Espolvorea el eneldo generosamente.", "Coloca con la piel hacia abajo. Cocina a 180°C por 10-12 minutos sin voltear.", "El salmón está listo cuando se separa en capas al tocarlo. Sirve con limón."],tipText:"El salmón no necesita voltearse en air fryer — la circulación cocina parejo. La piel queda crujiente y la parte superior mantiene la mantequilla intacta."},
+{id:25,name:"Mojarra frita entera",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:2,time:22,diff:"Medio",ing:[{n:"mojarra",c:"P"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"comino",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"color",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["2 mojarras de 300g c/u, limpias", "3 dientes de ajo machacados", "Jugo de 1 limón", "1 cdta de comino", "Sal, pimienta y color", "Aceite en spray Patacones y ensalada para acompañar"],steps:["Haz 3-4 cortes profundos en cada lado de las mojarras. Marina en ajo, limón, comino, sal y color 30 minutos.", "Seca bien el exceso de marinada. Rocía con spray por todos los lados.", "Cocina a 200°C por 11 minutos, voltea con cuidado.", "Cocina 11 minutos más hasta piel dorada y crujiente."],tipText:"Los cortes profundos permiten que la marinada penetre hasta el hueso y que el calor llegue parejo — el pescado queda cocinado uniformemente sin partes crudas."},
+{id:26,name:"Camarones empanizados con coco",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:3,time:12,diff:"Medio",ing:[{n:"camarones",c:"P"},{n:"claras de huevo",c:"P"},{n:"coco rallado",c:"O"},{n:"panko",c:"O"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"},{n:"salsa de mango",c:"C"}],fullIng:["300g de camarones grandes (con cola)", "2 claras de huevo", "50g de coco rallado sin azúcar", "50g de panko", "Sal y pimienta", "Aceite en spray", "Salsa de mango y ají para servir"],steps:["Pasa los camarones por clara de huevo y luego por mezcla de panko y coco. Presiona bien.", "Refrigera 10 minutos antes de cocinar.", "Rocía con spray y cocina a 200°C por 6 minutos.", "Voltea con cuidado y cocina 5-6 minutos más hasta dorados."],tipText:"Mezcla 2 cdas de miel con 1 cdta de ají y jugo de limón para una salsa agridulce casera que combina perfecto con el coco."},
+{id:27,name:"Tilapia con costra de ajo y hierbas",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:2,time:14,diff:"Medio",ing:[{n:"tilapia",c:"P"},{n:"mantequilla",c:"L"},{n:"ajo",c:"V"},{n:"pan rallado",c:"O"},{n:"perejil",c:"V"},{n:"cilantro",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"limon",c:"F"}],fullIng:["2 filetes de tilapia de 180g c/u", "2 cdas de mantequilla derretida", "3 dientes de ajo picados muy fino", "2 cdas de pan rallado", "Perejil y cilantro frescos", "Sal, pimienta y limón"],steps:["Sazona los filetes con sal y pimienta.", "Mezcla la mantequilla con el ajo, el pan rallado y las hierbas. Extiende sobre la parte superior de cada filete.", "Cocina a 195°C por 12-14 minutos sin voltear.", "La costra debe estar dorada. Sirve con limón."],tipText:"La tilapia es el pescado más económico y más accesible en Colombia — esta costra de mantequilla y ajo transforma completamente su sabor neutro."},
+{id:28,name:"Brochetas de camarón y chorizo",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:2,time:12,diff:"Medio",ing:[{n:"camarones",c:"P"},{n:"chorizo",c:"P"},{n:"pimenton rojo",c:"V"},{n:"aceite de oliva",c:"C"},{n:"ajo",c:"V"},{n:"comino",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["200g de camarones grandes pelados", "150g de chorizo colombiano en rodajas", "1 pimentón rojo en cuadros", "1 cda de aceite de oliva", "Ajo, comino, sal y", "pimienta Palitos remojados 30 minutos"],steps:["Marina los camarones y el chorizo en aceite, ajo, comino y sal 15 minutos.", "Ensarta alternando camarón, chorizo y pimentón.", "Cocina a 195°C por 6 minutos, voltea.", "Cocina 5-6 minutos más hasta que el chorizo esté dorado y los camarones rosados."],tipText:"El chorizo colombiano aporta grasa y sabor ahumado que baña los camarones durante la cocción — una combinación que no necesita nada más."},
+{id:29,name:"Pulpo a la gallega express",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:3,time:15,diff:"Medio",ing:[{n:"pulpo cocido",c:"P"},{n:"aceite de oliva",c:"C"},{n:"paprika ahumada",c:"C"},{n:"sal gruesa",c:"C"},{n:"papa",c:"V"},{n:"perejil",c:"V"}],fullIng:["400g de pulpo cocido (precocido de supermercado)", "2 cdas de aceite de oliva Paprika ahumada abundante", "Sal gruesa", "2 papas cocidas en rodajas", "Perejil fresco"],steps:["Corta el pulpo cocido en trozos gruesos. Mezcla con aceite y sal.", "Cocina a 200°C por 8 minutos, remueve.", "Cocina 6 minutos más hasta bordes ligeramente chamuscados.", "Sirve sobre las papas en rodajas. Espolvorea paprika abundante y perejil."],tipText:"El pulpo precocido es la clave de esta receta — el air fryer no cocina el pulpo, lo dora y le da textura. Con pulpo crudo necesitarías hervir antes."},
+{id:30,name:"Bagre apanado con limón",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:3,time:16,diff:"Medio",ing:[{n:"bagre",c:"P"},{n:"huevos",c:"P"},{n:"harina de maiz",c:"O"},{n:"ajo en polvo",c:"C"},{n:"comino",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"limon",c:"F"},{n:"aceite en spray",c:"C"}],fullIng:["400g de filetes de bagre o pescado de río", "2 huevos batidos", "100g de harina de maíz o pan rallado", "1 cdta de ajo en polvo", "1 cdta de comino", "Sal, pimienta y limón", "Aceite en spray"],steps:["Sazona el bagre con sal, pimienta, ajo y comino. Pasa por huevo y luego por harina de maíz.", "Rocía con spray generosamente.", "Cocina a 200°C por 8 minutos, voltea con cuidado.", "Cocina 7-8 minutos más hasta cobertura dorada. Sirve con limón y patacones."],tipText:"La harina de maíz da una cobertura más gruesa y crujiente que el pan rallado — y es más auténtica para el pescado de río en la cocina colombiana."},
+{id:31,name:"Langostinos con mantequilla de ajo",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:3,time:10,diff:"Fácil",ing:[{n:"langostinos",c:"P"},{n:"mantequilla",c:"L"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"perejil",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"pan",c:"O"}],fullIng:["400g de langostinos con cáscara", "3 cdas de mantequilla derretida", "4 dientes de ajo picados", "Jugo de 1 limón", "Perejil fresco", "Sal y pimienta Pan para el jugo"],steps:["Haz un corte en el lomo de cada langostino sin retirar la cáscara.", "Mezcla la mantequilla con el ajo, el limón y la sal. Unta sobre los langostinos.", "Cocina a 200°C por 5 minutos, bañalos con el jugo que queda en la canasta.", "Cocina 4-5 minutos más. Sirve con pan para mojar en el jugo."],tipText:"Cocinar con la cáscara puesta protege la carne del calor directo — los langostinos quedan jugosos por dentro aunque la cáscara esté dorada."},
+{id:32,name:"Tacos de pescado con repollo",book:"50 Recetas Air Fryer",cat:"Mariscos",servings:4,time:14,diff:"Medio",ing:[{n:"tilapia",c:"P"},{n:"comino",c:"C"},{n:"paprika",c:"C"},{n:"ajo en polvo",c:"C"},{n:"aceite en spray",c:"C"},{n:"tortillas de maiz",c:"O"},{n:"repollo morado",c:"V"},{n:"yogur griego",c:"L"},{n:"limon",c:"F"}],fullIng:["400g de tilapia o corvina en tiras", "1 cdta de comino, 1 cdta de paprika, ajo en", "polvo", "Aceite en spray", "8 tortillas de maíz pequeñas Repollo morado rallado", "Yogur griego, salsa y", "limón"],steps:["Sazona el pescado con las especias y rocía con spray.", "Cocina a 200°C por 7 minutos por lado hasta dorado.", "Calienta las tortillas en el air fryer 1 minuto.", "Arma los tacos con el pescado, el repollo, el yogur y la salsa. Exprime limón."],tipText:"El repollo morado en los tacos de pescado no es solo decoración — aporta textura crujiente y un color que hace el plato visualmente irresistible."},
+{id:33,name:"Mazorca asada con mantequilla",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:2,time:15,diff:"Fácil",ing:[{n:"mazorca",c:"V"},{n:"mantequilla",c:"L"},{n:"sal gruesa",c:"C"},{n:"ajo en polvo",c:"C"},{n:"queso costeño",c:"L"},{n:"limon",c:"F"}],fullIng:["2 mazorcas tiernas partidas en mitades", "2 cdas de mantequilla derretida", "Sal gruesa", "Ajo en polvo", "Queso costeño rallado para servir", "Limón opcional"],steps:["Unta las mazorcas con la mantequilla derretida mezclada con sal y ajo.", "Cocina a 200°C por 8 minutos, voltea.", "Unta más mantequilla y cocina 6-7 minutos más hasta marcas doradas.", "Sirve con queso costeño rallado encima y limón."],tipText:"La mantequilla aplicada en dos momentos — antes y durante — crea capas de sabor. La segunda aplicación llena los surcos de la mazorca donde el queso se adhiere mejor."},
+{id:34,name:"Coliflor entera asada",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:4,time:30,diff:"Medio",ing:[{n:"coliflor",c:"V"},{n:"aceite de oliva",c:"C"},{n:"curcuma",c:"C"},{n:"comino",c:"C"},{n:"ajo en polvo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"yogur",c:"L"}],fullIng:["1 coliflor mediana entera, limpia", "2 cdas de aceite de oliva", "1 cdta de cúrcuma", "1 cdta de comino", "1 cdta de ajo en polvo", "Sal, pimienta", "Yogur con limón y", "cilantro para servir"],steps:["Mezcla el aceite con todas las especias. Unta sobre toda la coliflor cubriendo bien entre los floretes.", "Coloca con el tallo hacia arriba en la canasta.", "Cocina a 190°C por 15 minutos, voltea.", "Cocina 15 minutos más hasta exterior dorado y tallo tierno al pincharlo."],tipText:"La coliflor entera en air fryer es uno de los platos más impresionantes en presentación por el mínimo esfuerzo que requiere. Funciona perfecto como plato central vegetariano."},
+{id:35,name:"Champiñones rellenos de queso y ajo",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:4,time:15,diff:"Medio",ing:[{n:"champiñones",c:"V"},{n:"queso crema",c:"L"},{n:"ajo",c:"V"},{n:"queso parmesano",c:"L"},{n:"perejil",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["8 champiñones portobello o champiñones grandes", "100g de queso crema", "2 dientes de ajo picados", "2 cdas de queso parmesano rallado", "Perejil fresco, sal y pimienta", "Aceite en spray"],steps:["Retira los tallos de los champiñones y pícalos fino.", "Mezcla el queso crema con el ajo, los tallos picados, el parmesano y el perejil.", "Rellena cada champiñón con la mezcla. Rocía con spray.", "Cocina a 185°C por 12-15 minutos hasta que el relleno burbujee y dore."],tipText:"Los tallos picados en el relleno aportan sabor y evitan desperdiciar — el umami del champiñón concentrado en la mezcla de queso es lo que hace este relleno tan sabroso."},
+{id:36,name:"Espárragos con parmesano y limón",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:3,time:10,diff:"Fácil",ing:[{n:"esparragos",c:"V"},{n:"aceite de oliva",c:"C"},{n:"queso parmesano",c:"L"},{n:"limon",c:"F"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"ajo en polvo",c:"C"}],fullIng:["400g de espárragos (tallos duros retirados)", "1 cda de aceite de oliva", "3 cdas de parmesano rallado", "Jugo de 1 limón", "Sal, pimienta y ajo en polvo"],steps:["Mezcla los espárragos con el aceite, sal, pimienta y ajo.", "Coloca en una sola capa — en tandas si es necesario.", "Cocina a 200°C por 6-8 minutos según grosor.", "Agrega el parmesano los últimos 2 minutos. Termina con limón."],tipText:"Espárragos delgados: 6 minutos. Gruesos: 10 minutos. Ajusta siempre por grosor, no solo por el tiempo de la receta."},
+{id:37,name:"Papas al horno con crema y cebollín",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:4,time:35,diff:"Fácil",ing:[{n:"papa",c:"V"},{n:"aceite en spray",c:"C"},{n:"sal gruesa",c:"C"},{n:"crema de leche",c:"L"},{n:"queso",c:"L"},{n:"cebollin",c:"V"},{n:"tocineta",c:"P"}],fullIng:["4 papas pastusa medianas", "Aceite en spray", "Sal gruesa Crema de leche o crema agria", "Queso rallado Cebollín y tocineta opcional"],steps:["Pincha cada papa varias veces con tenedor. Rocía con spray y espolvorea sal gruesa.", "Cocina a 200°C por 20 minutos, voltea.", "Cocina 15 minutos más hasta que al pincharlas el centro ceda completamente.", "Haz un corte en cruz, abre y rellena con crema, queso y cebollín."],tipText:"Pinchar la papa es obligatorio — sin los orificios el vapor interno puede hacer que explote en el air fryer."},
+{id:38,name:"Berenjena a la parmigiana",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:4,time:20,diff:"Medio",ing:[{n:"berenjena",c:"V"},{n:"sal",c:"C"},{n:"salsa de tomate",c:"C"},{n:"queso mozzarella",c:"L"},{n:"queso parmesano",c:"L"},{n:"albahaca",c:"V"},{n:"aceite en spray",c:"C"}],fullIng:["2 berenjenas en rodajas de 1 cm", "Sal para purgar", "1 taza de salsa de tomate", "150g de queso mozarela en lonjas Parmesano rallado Albahaca fresca y aceite en spray"],steps:["Espolvorea sal sobre las rodajas de berenjena y deja 20 minutos. Seca bien.", "Rocía con spray y cocina a 185°C por 8 minutos por lado.", "Arma en capas: berenjena, salsa de tomate, mozarela, parmesano.", "Cocina 8 minutos más hasta que el queso burbujee. Decora con albahaca."],tipText:"Purguar la berenjena con sal elimina el amargor y el exceso de agua — el paso que más diferencia hace en el resultado final."},
+{id:39,name:"Pimentones asados",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:4,time:20,diff:"Fácil",ing:[{n:"pimenton",c:"V"},{n:"aceite de oliva",c:"C"},{n:"ajo",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"vinagre balsamico",c:"C"},{n:"pan",c:"O"}],fullIng:["3 pimentones de colores en mitades sin semillas", "2 cdas de aceite de oliva", "3 dientes de ajo laminados", "Sal y pimienta", "Vinagre balsámico opcional Pan rústico para servir"],steps:["Coloca los pimentones con la piel hacia arriba en la canasta.", "Rocía con aceite y agrega el ajo laminado dentro de cada mitad.", "Cocina a 200°C por 15-18 minutos hasta que la piel se ennegrezca.", "Cubre con papel de aluminio 10 minutos — la piel se pela sola. Sazona y sirve."],tipText:"Los pimentones asados y pelados duran 5 días en nevera cubiertos con aceite de oliva — tenlos listos para sándwiches, ensaladas o pastas toda la semana."},
+{id:40,name:"Arepa de maíz con queso derretido",book:"50 Recetas Air Fryer",cat:"Snack",servings:4,time:12,diff:"Fácil",ing:[{n:"arepa de maiz",c:"O"},{n:"queso mozzarella",c:"L"},{n:"aceite en spray",c:"C"},{n:"mantequilla",c:"L"}],fullIng:["4 arepas de maíz blanco medianas", "100g de queso mozarela o queso campesino en lonjas", "Aceite en spray", "Mantequilla opcional"],steps:["Haz un corte en la mitad de cada arepa sin separar completamente.", "Introduce el queso dentro de cada arepa.", "Unta mantequilla por fuera si deseas y rocía con spray.", "Cocina a 185°C por 10-12 minutos hasta que el queso se derrita completamente y la arepa esté dorada."],tipText:"El air fryer logra que la arepa quede dorada y crujiente por fuera mientras el queso se derrite completamente por dentro — algo que la sartén rara vez logra de manera tan uniforme."},
+{id:41,name:"Zanahorias glaseadas con miel y canela",book:"50 Recetas Air Fryer",cat:"Vegetariano",servings:3,time:18,diff:"Fácil",ing:[{n:"zanahoria",c:"V"},{n:"miel",c:"C"},{n:"mantequilla",c:"L"},{n:"canela",c:"C"},{n:"sal",c:"C"},{n:"perejil",c:"V"}],fullIng:["400g de zanahorias en bastones", "1 cda de miel", "1 cda de mantequilla derretida", "1 cdta de canela", "Sal al gusto", "Perejil para decorar"],steps:["Mezcla las zanahorias con la mantequilla, la miel, la canela y la sal.", "Extiende en una capa en la canasta.", "Cocina a 190°C por 10 minutos, sacude bien.", "Cocina 8 minutos más hasta tiernas y caramelizadas en los bordes."],tipText:"La miel aplicada desde el inicio carameliza lentamente durante toda la cocción — el resultado es una zanahoria con cobertura brillante que parece de restaurante."},
+{id:42,name:"Plátano maduro asado",book:"50 Recetas Air Fryer",cat:"Postre",servings:2,time:12,diff:"Fácil",ing:[{n:"platano maduro",c:"F"},{n:"aceite en spray",c:"C"},{n:"sal",c:"C"},{n:"queso",c:"L"},{n:"canela",c:"C"}],fullIng:["2 plátanos maduros (bien maduros, con manchas negras)", "Aceite en spray", "Sal una pizca", "Queso blanco o crema de leche para servir", "Canela opcional"],steps:["Pela los plátanos y córtalos en diagonal en tajadas de 1.5 cm.", "Rocía con spray y espolvorea una pizca de sal.", "Cocina a 185°C por 7 minutos, voltea con cuidado.", "Cocina 5 minutos más hasta dorados y caramelizados. Sirve con queso."],tipText:"Entre más maduro el plátano — con cáscara casi negra — más dulce y caramelizado queda. El plátano verde o pintón no funciona en esta receta."},
+{id:43,name:"Churros con chocolate",book:"50 Recetas Air Fryer",cat:"Postre",servings:4,time:15,diff:"Medio",ing:[{n:"harina de trigo",c:"O"},{n:"mantequilla",c:"L"},{n:"sal",c:"C"},{n:"aceite en spray",c:"C"},{n:"azucar",c:"C"},{n:"canela",c:"C"},{n:"chocolate",c:"C"}],fullIng:["250ml de agua", "150g de harina de trigo", "1 cda de mantequilla", "1 pizca de sal", "Aceite en spray Azúcar y canela para cubrir", "Chocolate caliente para mojar"],steps:["Hierve el agua con la mantequilla y la sal. Agrega la harina de golpe y revuelve hasta masa que se despega de la olla.", "Deja enfriar 5 minutos. Pasa la masa a manga pastelera con boquilla estrella.", "Forma los churros directamente en la canasta engrasada.", "Cocina a 195°C por 10-12 minutos hasta dorados. Pasa por mezcla de azúcar y canela."],tipText:"La masa debe estar completamente fría antes de usar la manga — caliente se pega a la boquilla y no forma los churros correctamente."},
+{id:44,name:"Buñuelos colombianos",book:"50 Recetas Air Fryer",cat:"Postre",servings:4,time:15,diff:"Medio",ing:[{n:"queso costeño",c:"L"},{n:"almidon de yuca",c:"O"},{n:"huevos",c:"P"},{n:"azucar",c:"C"},{n:"polvo de hornear",c:"C"},{n:"sal",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["200g de queso costeño rallado fino", "100g de almidón de yuca", "2 huevos", "1 cdta de azúcar", "1 cdta de polvo de hornear", "Sal al gusto", "Aceite en spray"],steps:["Mezcla el queso rallado con el almidón, los huevos, el azúcar, el polvo de hornear y la sal.", "Forma bolitas del tamaño de una pelota de golf — la masa debe quedar compacta.", "Rocía la canasta con spray y coloca los buñuelos sin que se toquen.", "Cocina a 180°C por 12-15 minutos hasta dorados y huecos al golpearlos."],tipText:"El buñuelo en air fryer no reemplaza exactamente al frito — la textura es diferente, más seca. Pero es la opción más accesible para hacerlos en casa sin litros de aceite."},
+{id:45,name:"Galletas de chocolate y maní",book:"50 Recetas Air Fryer",cat:"Postre",servings:6,time:14,diff:"Fácil",ing:[{n:"mantequilla de mani",c:"C"},{n:"azucar morena",c:"C"},{n:"huevo",c:"P"},{n:"vainilla",c:"C"},{n:"chips de chocolate",c:"C"},{n:"polvo de hornear",c:"C"},{n:"sal",c:"C"}],fullIng:["150g de mantequilla de maní", "100g de azúcar morena", "1 huevo", "1 cdta de vainilla", "80g de chips de chocolate", "1/2 cdta de polvo de hornear", "Pizca de sal"],steps:["Mezcla la mantequilla de maní con el azúcar, el huevo y la vainilla.", "Incorpora el polvo de hornear, la sal y los chips de chocolate.", "Forma bolitas y aplánalas ligeramente. Refrigera 15 minutos.", "Cocina a 160°C por 10-12 minutos. Deja enfriar en la canasta — terminan de endurecerse al enfriarse."],tipText:"Las galletas salen blandas del air fryer — es normal. Se endurecen completamente al enfriarse. Si las sacas creyendo que están crudas las habrás sobrecocinado."},
+{id:46,name:"Manzanas asadas con panela y canela",book:"50 Recetas Air Fryer",cat:"Postre",servings:4,time:18,diff:"Fácil",ing:[{n:"manzana",c:"F"},{n:"panela",c:"C"},{n:"canela",c:"C"},{n:"mantequilla",c:"L"},{n:"nueces",c:"O"},{n:"helado",c:"L"}],fullIng:["4 manzanas rojas medianas", "3 cdas de panela raspada o azúcar morena", "1 cdta de canela", "2 cdas de mantequilla", "Nueces o almendras picadas Helado de vainilla para servir"],steps:["Descorazona las manzanas sin atravesar el fondo — forma un hueco central.", "Mezcla la panela, la canela, la mantequilla y las nueces. Rellena cada manzana.", "Cocina a 175°C por 15-18 minutos hasta que la piel esté arrugada y el relleno burbujee.", "Sirve caliente con helado de vainilla encima."],tipText:"Las manzanas Fuji o Red Delicious aguantan mejor el calor sin deshacerse. Las verdes quedan más ácidas y firmes — depende del resultado que prefieras."},
+{id:47,name:"Torrejas con arequipe",book:"50 Recetas Air Fryer",cat:"Postre",servings:2,time:12,diff:"Fácil",ing:[{n:"pan",c:"O"},{n:"huevos",c:"P"},{n:"leche",c:"L"},{n:"azucar",c:"C"},{n:"vainilla",c:"C"},{n:"canela",c:"C"},{n:"aceite en spray",c:"C"},{n:"arequipe",c:"C"}],fullIng:["4 rebanadas gruesas de pan tajado del día anterior", "2 huevos batidos", "100ml de leche", "2 cdas de azúcar", "1 cdta de vainilla y canela", "Aceite en spray Arequipe para servir"],steps:["Mezcla los huevos con la leche, el azúcar, la vainilla y la canela.", "Sumerge el pan en la mezcla 30 segundos por lado — que absorba bien.", "Rocía la canasta con spray. Cocina a 185°C por 6 minutos.", "Voltea, rocía con spray y cocina 5-6 minutos más hasta doradas. Sirve con arequipe."],tipText:"El pan del día anterior absorbe mejor la mezcla de huevo sin deshacerse — el pan fresco se empapa demasiado y pierde la forma durante la cocción."},
+{id:48,name:"Plátano maduro con bocadillo y queso",book:"50 Recetas Air Fryer",cat:"Postre",servings:2,time:10,diff:"Fácil",ing:[{n:"platano maduro",c:"F"},{n:"bocadillo",c:"C"},{n:"queso",c:"L"},{n:"aceite en spray",c:"C"},{n:"canela",c:"C"}],fullIng:["2 plátanos maduros", "100g de bocadillo en tiras", "80g de queso blanco o mozarela en lonjas", "Aceite en spray", "Canela opcional"],steps:["Pela los plátanos y córtalos por la mitad a lo largo sin separar completamente.", "Rellena cada plátano con tiras de bocadillo y lonjas de queso.", "Cierra suavemente y rocía con spray.", "Cocina a 180°C por 8-10 minutos hasta que el queso se derrita y el plátano esté caramelizado."],tipText:"Esta es la versión air fryer del plátano calado colombiano — el bocadillo se derrite con el calor y se mezcla con el queso creando un relleno dulce-salado perfecto."},
+{id:49,name:"Donas glaseadas",book:"50 Recetas Air Fryer",cat:"Postre",servings:8,time:12,diff:"Difícil",ing:[{n:"harina de trigo",c:"O"},{n:"levadura",c:"O"},{n:"leche",c:"L"},{n:"azucar",c:"C"},{n:"huevo",c:"P"},{n:"mantequilla",c:"L"},{n:"sal",c:"C"},{n:"azucar pulverizada",c:"C"}],fullIng:["250g de harina de trigo", "7g de levadura seca", "100ml de leche tibia", "50g de azúcar", "1 huevo", "30g de mantequilla blanda", "Pizca de sal Glaseado: 150g de azúcar pulverizada, 3 cdas de leche colorante opcional"],steps:["Disuelve la levadura en la leche tibia con una pizca de azúcar. Deja reposar 5 minutos.", "Mezcla la harina, azúcar y sal. Incorpora la levadura, el huevo y la mantequilla. Amasa 8 minutos hasta masa suave.", "Deja levar 1 hora. Extiende, corta las donas y deja levar 30 minutos más.", "Rocía con spray y cocina a 175°C por 5-6 minutos por lado. Glasea en caliente."],tipText:"Las donas de air fryer tienen textura de pan horneado, no de dona frita — son más suaves y menos grasosas. Para textura más similar a la frita, usa temperatura 185°C y tiempo más corto."},
+{id:50,name:"Brownie en taza",book:"50 Recetas Air Fryer",cat:"Postre",servings:1,time:12,diff:"Fácil",ing:[{n:"harina de trigo",c:"O"},{n:"azucar",c:"C"},{n:"cacao en polvo",c:"C"},{n:"huevo",c:"P"},{n:"mantequilla",c:"L"},{n:"vainilla",c:"C"},{n:"chips de chocolate",c:"C"}],fullIng:["3 cdas de harina de trigo", "4 cdas de azúcar", "2 cdas de cacao en polvo sin azúcar", "1 huevo", "3 cdas de mantequilla derretida", "1 cdta de vainilla", "Pizca de sal Chips de chocolate opcional"],steps:["Mezcla la harina, el azúcar, el cacao y la sal en un recipiente apto para horno.", "Agrega el huevo, la mantequilla derretida y la vainilla. Mezcla hasta integrar.", "Incorpora los chips de chocolate si los usas.", "Cocina en el recipiente a 160°C por 10-12 minutos. El centro debe quedar ligeramente húmedo."],tipText:"El brownie debe salir con el centro húmedo — si sale seco está sobrecocinado. Al enfriarse el centro se asienta en la textura perfecta de brownie."},
+
+{id:51,name:"Pechuga de pollo con limón y hierbas",book:"30 Recetas Fitness",cat:"Pollo",servings:2,time:18,diff:"Fácil",ing:[{n:"pechuga de pollo",c:"P"},{n:"aceite de oliva",c:"C"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"oregano",c:"C"},{n:"tomillo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 pechugas de pollo (200g c/u), aplanadas a 2 cm", "1 cda de aceite de oliva", "Jugo y ralladura de 1 limón", "2 dientes de ajo picados", "1 cdta de orégano seco", "1 cdta de tomillo", "Sal y pimienta negra"],steps:["Mezcla el aceite, limón, ajo, orégano y tomillo. Marina el pollo mínimo 20 minutos.", "Precalienta el air fryer a 190°C por 3 minutos. Cocina 9 minutos, voltea y cocina 9 minutos más.", "Reposa 5 minutos antes de cortar — obligatorio."],tipText:"Aplanar la pechuga a 2 cm garantiza cocción uniforme. Es el truco #1 para pollo perfecto."},
+{id:52,name:"Muslos de pollo cajún sin piel",book:"30 Recetas Fitness",cat:"Pollo",servings:2,time:22,diff:"Fácil",ing:[{n:"muslos de pollo",c:"P"},{n:"aceite en spray",c:"C"},{n:"paprika ahumada",c:"C"},{n:"ajo en polvo",c:"C"},{n:"cebolla en polvo",c:"C"},{n:"cayena",c:"C"},{n:"oregano",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["4 muslos de pollo sin piel", "Aceite en spray", "1 cdta de paprika ahumada", "1 cdta de ajo en polvo", "1 cdta de cebolla en polvo", "1/2 cdta de cayena (ajustar al gusto)", "Orégano, sal y pimienta"],steps:["Seca los muslos con papel absorbente — clave para la costra.", "Mezcla todas las especias y frota generosamente. Rocía con spray.", "Cocina a 200°C por 12 minutos, voltea y cocina 10 minutos más.", "Verifica temperatura interna de 74°C antes de servir."],tipText:"Retirar la piel elimina 120 calorías por porción sin sacrificar sabor cuando la mezcla de especias es generosa."},
+{id:53,name:"Pollo teriyaki fitness",book:"30 Recetas Fitness",cat:"Pollo",servings:3,time:16,diff:"Medio",ing:[{n:"muslos de pollo",c:"P"},{n:"salsa de soja",c:"C"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"maicena",c:"C"},{n:"sesamo",c:"C"},{n:"cebollin",c:"V"}],fullIng:["500g de muslos de pollo en cubos", "3 cdas de salsa de soja baja en sodio", "1 cda de miel", "1 cdta de jengibre rallado", "1 diente de ajo picado", "1 cdta de maicena", "Sésamo y cebollín para servir"],steps:["Mezcla soja, miel, jengibre, ajo y maicena. Marina mínimo 30 minutos.", "Cocina a 195°C por 8 minutos, sacude la canasta.", "Aplica más marinada y cocina 8 minutos más.", "Espolvorea sésamo y cebollín al servir."],tipText:"La maicena en la marinada crea un glaseado brillante que se adhiere al pollo — sin ella la salsa resbala."},
+{id:54,name:"Pollo shawarma con ensalada",book:"30 Recetas Fitness",cat:"Pollo",servings:3,time:18,diff:"Medio",ing:[{n:"muslos de pollo",c:"P"},{n:"aceite de oliva",c:"C"},{n:"comino",c:"C"},{n:"curcuma",c:"C"},{n:"paprika ahumada",c:"C"},{n:"canela",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"pepino",c:"V"},{n:"tomate",c:"V"},{n:"cebolla morada",c:"V"},{n:"perejil",c:"V"},{n:"limon",c:"F"}],fullIng:["500g de muslos de pollo en tiras", "1 cda de aceite de oliva", "1 cdta de comino, 1 cdta de cúrcuma, 1 cdta de paprika ahumada", "1/2 cdta de canela, sal y pimienta Ensalada: pepino, tomate, cebolla morada", "perejil, limón"],steps:["Mezcla el aceite con todas las especias y marina el pollo 1 hora.", "Cocina a 195°C por 10 minutos, remueve y cocina 8 minutos más.", "El pollo debe tener bordes dorados y caramelizados.", "Sirve sobre la ensalada fresca con pan pita tostado opcional."],tipText:"La cúrcuma + comino + canela es la firma del shawarma auténtico. La canela no lo endulza — aporta profundidad."},
+{id:55,name:"Bistec de res magro con chimichurri",book:"30 Recetas Fitness",cat:"Carnes",servings:2,time:10,diff:"Medio",ing:[{n:"lomo de res",c:"P"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"},{n:"perejil",c:"V"},{n:"oregano",c:"C"},{n:"ajo",c:"V"},{n:"vinagre de vino",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["220g de lomo de res o sirloin", "Sal gruesa y pimienta negra", "Aceite en spray", "Chimichurri: perejil, orégano, ajo, vinagre de vino, aceite de oliva, sal"],steps:["Saca el bistec de la nevera 30 minutos antes. Seca y sazona generosamente.", "Precalienta el air fryer a 205°C por 5 minutos — imprescindible.", "Cocina 5 minutos por lado para término medio (57°C interno).", "Reposa 3 minutos. Sirve con chimichurri abundante."],tipText:"El precalentado de 5 minutos sella la carne de inmediato. Sin él, la res se cuece en lugar de dorarse."},
+{id:56,name:"Hamburguesa de pavo fitness",book:"30 Recetas Fitness",cat:"Carnes",servings:2,time:14,diff:"Fácil",ing:[{n:"pavo molido",c:"P"},{n:"huevo",c:"P"},{n:"avena",c:"O"},{n:"ajo en polvo",c:"C"},{n:"cebolla en polvo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"paprika",c:"C"},{n:"lechuga",c:"V"},{n:"tomate",c:"V"},{n:"mostaza",c:"C"}],fullIng:["400g de pavo molido", "1 huevo", "3 cdas de avena molida", "1 cdta de ajo en polvo, 1 cdta de cebolla en", "polvo", "Sal, pimienta y paprika Lechuga, tomate y mostaza para servir"],steps:["Mezcla el pavo con huevo, avena y especias. Forma 2 hamburguesas y refrigera 15 minutos.", "Haz un hueco en el centro de cada hamburguesa — evita que se abomben.", "Cocina a 190°C por 7 minutos por lado. Sirve en hoja de lechuga grande como bun fit o en pan integral."],tipText:"La avena actúa como aglutinante — las hamburguesas quedan firmes y no se rompen al voltear."},
+{id:57,name:"Pollo katsu japonés light",book:"30 Recetas Fitness",cat:"Pollo",servings:2,time:18,diff:"Medio",ing:[{n:"pechuga de pollo",c:"P"},{n:"panko",c:"O"},{n:"claras de huevo",c:"P"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"salsa tonkatsu",c:"C"},{n:"repollo",c:"V"}],fullIng:["2 pechugas de pollo aplanadas a 1 cm", "80g de panko japonés", "2 claras de huevo", "Sal y pimienta", "Salsa tonkatsu reducida en azúcar Repollo fino rallado para servir"],steps:["Aplana las pechugas a 1 cm de grosor. Sazona, pasa por clara de huevo y cubre con panko presionando bien.", "Rocía con aceite en spray por ambos lados. Cocina a 200°C por 9 minutos, voltea y cocina 9 minutos más. Cortar en diagonal al servir."],tipText:"Claras en lugar de huevo entero reduce calorías sin afectar la adhesión del panko."},
+{id:58,name:"Pollo fajita fitness",book:"30 Recetas Fitness",cat:"Pollo",servings:3,time:14,diff:"Fácil",ing:[{n:"pechuga de pollo",c:"P"},{n:"pimientos",c:"V"},{n:"cebolla",c:"V"},{n:"aceite de oliva",c:"C"},{n:"comino",c:"C"},{n:"paprika",c:"C"},{n:"ajo",c:"V"},{n:"oregano",c:"C"},{n:"chile",c:"C"},{n:"sal",c:"C"},{n:"tortillas integrales",c:"O"},{n:"guacamole",c:"C"}],fullIng:["400g de pechuga en tiras", "2 pimientos de colores en tiras", "1 cebolla en medias lunas", "1 cda de aceite de oliva Mezcla fajita: comino, paprika, ajo, orégano", "chile, sal Tortillas integrales y guacamole"],steps:["Mezcla el pollo y los vegetales con aceite y especias.", "Cocina a 200°C por 7 minutos, sacude bien la canasta.", "Cocina 7 minutos más hasta que los pimientos estén ligeramente chamuscados.", "Calienta las tortillas en el air fryer 1 minuto. Arma con guacamole."],tipText:"No sobrecargues la canasta — en dos tandas si es necesario. El hacinamiento genera vapor y arruina el dorado."},
+{id:59,name:"Carne asada taquera fitness",book:"30 Recetas Fitness",cat:"Carnes",servings:4,time:12,diff:"Medio",ing:[{n:"arrachera",c:"P"},{n:"jugo de naranja",c:"F"},{n:"salsa de soja",c:"C"},{n:"comino",c:"C"},{n:"ajo en polvo",c:"C"},{n:"chile ancho",c:"C"},{n:"tortillas de maiz",c:"O"},{n:"cilantro",c:"V"},{n:"cebolla",c:"V"},{n:"limon",c:"F"}],fullIng:["400g de arrachera o falda de res", "2 cdas de jugo de naranja", "1 cda de soja baja en sodio", "1 cdta de comino, 1 cdta de ajo en polvo", "1/2 cdta de chile ancho Tortillas de maíz", "cilantro, cebolla y limón"],steps:["Marina la arrachera en naranja, soja, comino, ajo y chile mínimo 30 minutos.", "Precalienta el air fryer a 200°C por 5 minutos.", "Cocina 6 minutos por lado.", "Reposa 3 minutos. Corta en tiras finas CONTRA la fibra. Sirve en tortillas."],tipText:"Cortar contra la fibra la hace hasta 3 veces más tierna. La naranja en la marinada ablanda las fibras naturalmente."},
+{id:60,name:"Lomo saltado fitness",book:"30 Recetas Fitness",cat:"Carnes",servings:2,time:12,diff:"Medio",ing:[{n:"lomo de res",c:"P"},{n:"tomate",c:"V"},{n:"cebolla morada",c:"V"},{n:"salsa de soja",c:"C"},{n:"vinagre de manzana",c:"C"},{n:"aji amarillo",c:"C"},{n:"cilantro",c:"V"},{n:"papa",c:"V"}],fullIng:["400g de lomo de res en tiras", "2 tomates en gajos", "1 cebolla morada en plumas", "2 cdas de soja baja en sodio", "1 cda de vinagre de manzana Ají amarillo en pasta y cilantro fresco"],steps:["Marina las tiras de lomo en soja y vinagre 10 minutos.", "Cocina a 200°C por 6 minutos, remueve bien. Añade los tomates y la cebolla morada, mezcla.", "Cocina 6 minutos más. Sirve con cilantro fresco y papas horneadas."],tipText:"El air fryer replica el calor intenso del wok y crea el 'wok hei' que es la firma del lomo saltado auténtico."},
+{id:61,name:"Salmón glaseado con miel y soja",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:12,diff:"Fácil",ing:[{n:"salmon",c:"P"},{n:"salsa de soja",c:"C"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"aceite de sesamo",c:"C"},{n:"sesamo",c:"C"},{n:"cebollin",c:"V"}],fullIng:["2 filetes de salmón (200g c/u)", "2 cdas de soja baja en sodio", "1 cda de miel", "1 cdta de jengibre rallado", "1 diente de ajo", "1 cdta de aceite de", "sésamo", "Sésamo y cebollín para servir"],steps:["Mezcla soja, miel, jengibre, ajo y sésamo. Marina el salmón 15 minutos.", "Coloca con la piel hacia abajo en el air fryer.", "Cocina a 180°C por 10- 12 minutos sin voltear.", "Espolvorea sésamo y cebollín al servir."],tipText:"El salmón no necesita voltearse — la circulación de aire lo cocina parejo. La piel queda crujiente, el glaseado perfecto."},
+{id:62,name:"Camarones al ajillo fitness",book:"30 Recetas Fitness",cat:"Mariscos",servings:3,time:8,diff:"Fácil",ing:[{n:"camarones",c:"P"},{n:"ajo",c:"V"},{n:"aceite de oliva",c:"C"},{n:"chile en hojuelas",c:"C"},{n:"limon",c:"F"},{n:"perejil",c:"V"},{n:"sal",c:"C"}],fullIng:["400g de camarones grandes pelados", "3 dientes de ajo picados", "1 cda de aceite de oliva", "Chile en hojuelas al gusto", "Jugo de 1 limón", "Perejil fresco y sal"],steps:["Mezcla camarones con ajo, aceite, chile, limón y sal.", "Coloca en una sola capa en el air fryer. Cocina a 200°C por 4 minutos, sacude la canasta.", "Cocina 4 minutos más. Rosados y enrollados = listos. Termina con perejil fresco."],tipText:"8 minutos es el límite absoluto. Sobrecocinados quedan gomosos. Cuando se enrollan y se vuelven completamente rosados están en su punto."},
+{id:63,name:"Salmón con costra de parmesano y eneldo",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:14,diff:"Medio",ing:[{n:"salmon",c:"P"},{n:"mostaza",c:"C"},{n:"queso parmesano",c:"L"},{n:"panko",c:"O"},{n:"eneldo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 filetes de salmón", "2 cdas de mostaza Dijon", "3 cdas de parmesano rallado", "2 cdas de panko Eneldo fresco, sal y pimienta"],steps:["Sazona el salmón con sal y pimienta. Unta mostaza Dijon generosamente sobre la parte superior.", "Mezcla parmesano, panko y eneldo — presiona la mezcla sobre la mostaza.", "Cocina a 180°C por 12-14 minutos hasta costra dorada."],tipText:"La mostaza actúa como pegamento natural para la costra — no domina el sabor, realza el del salmón."},
+{id:64,name:"Tilapia con especias cajún",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:12,diff:"Fácil",ing:[{n:"tilapia",c:"P"},{n:"paprika ahumada",c:"C"},{n:"ajo en polvo",c:"C"},{n:"cayena",c:"C"},{n:"oregano",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"},{n:"limon",c:"F"}],fullIng:["2 filetes de tilapia (180g c/u)", "1 cdta de paprika ahumada", "1 cdta de ajo en polvo", "1/2 cdta de cayena", "1/2 cdta de orégano", "Sal, pimienta, aceite en spray y limón"],steps:["Mezcla todas las especias cajun. Seca los filetes y cubre generosamente. Rocía con spray.", "Cocina a 200°C por 6 minutos por lado.", "Sirve con limón y ensalada de col."],tipText:"La tilapia es el pescado más económico y proteico disponible. Las especias cajun compensan su sabor neutro con carácter."},
+{id:65,name:"Atún sellado con costra de sésamo",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:6,diff:"Medio",ing:[{n:"atun",c:"P"},{n:"sesamo",c:"C"},{n:"salsa de soja",c:"C"},{n:"aceite de sesamo",c:"C"},{n:"wasabi",c:"C"}],fullIng:["2 filetes de atún fresco (180g c/u)", "4 cdas de sésamo mixto (blanco y negro)", "2 cdas de soja baja en sodio", "1 cdta de aceite de sésamo Wasabi o jengibre encurtido para servir"],steps:["Marina el atún en soja y sésamo 10 minutos. Cubre bien con las semillas de sésamo presionando por todos los lados.", "Rocía con aceite en spray. Cocina a 205°C exactamente 3 minutos por lado — sellado por fuera, rosado por dentro."],tipText:"El atún sellado debe quedar rosado-rojo en el centro. A más cocción pierde su textura sedosa."},
+{id:66,name:"Camarones coco empanizados light",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:10,diff:"Medio",ing:[{n:"camarones",c:"P"},{n:"claras de huevo",c:"P"},{n:"coco rallado",c:"O"},{n:"panko",c:"O"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"salsa agridulce",c:"C"}],fullIng:["300g de camarones grandes pelados (con cola)", "2 claras de huevo", "40g de coco rallado sin azúcar", "40g de panko", "Sal y pimienta", "Salsa agridulce light para servir"],steps:["Pasa los camarones por clara de huevo y luego por la mezcla de panko y coco.", "Presiona bien el empanizado sobre cada camarón.", "Rocía con aceite en spray. Coloca en una sola capa.", "Cocina a 200°C por 5 minutos, voltea con cuidado y cocina 5 minutos más."],tipText:"Claras en lugar de huevo entero elimina la grasa de la yema sin afectar la adhesión del empanizado."},
+{id:67,name:"Brochetas de camarones y piña",book:"30 Recetas Fitness",cat:"Mariscos",servings:3,time:10,diff:"Medio",ing:[{n:"camarones",c:"P"},{n:"piña",c:"F"},{n:"pimiento rojo",c:"V"},{n:"salsa de soja",c:"C"},{n:"aceite de sesamo",c:"C"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"}],fullIng:["300g de camarones grandes pelados", "150g de piña en cubos", "1 pimiento rojo en cuadros", "1 cda de soja, 1 cdta de aceite de sésamo, 1 cdta de miel Jengibre y ajo al gusto Palitos remojados 30 minutos"],steps:["Marina camarones y piña en soja, sésamo, miel, jengibre y ajo 15 minutos.", "Ensarta alternando camarón, piña y pimiento. Cocina a 195°C por 5 minutos, voltea y cocina 5 minutos más.", "Sirve con arroz o ensalada verde."],tipText:"Remojar los palitos 30 minutos evita que se quemen. La piña contiene bromelina que ablanda naturalmente los camarones."},
+{id:68,name:"Corvina a las finas hierbas",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:14,diff:"Fácil",ing:[{n:"corvina",c:"P"},{n:"aceite de oliva",c:"C"},{n:"tomillo",c:"C"},{n:"romero",c:"C"},{n:"perejil",c:"V"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 filetes de corvina o róbalo (180g c/u)", "1 cda de aceite de oliva", "Tomillo, romero y perejil frescos", "2 dientes de ajo laminados", "Jugo de limón, sal y pimienta"],steps:["Seca los filetes y sazona con sal y pimienta. Mezcla aceite con hierbas picadas y ajo. Unta sobre el pescado.", "Cocina a 185°C por 7 minutos por lado. Exprime limón fresco al retirar y sirve de inmediato."],tipText:"El pescado blanco se cocina muy rápido — retira cuando se separa fácilmente con un tenedor en el punto más grueso."},
+{id:69,name:"Salmón al miso dulce",book:"30 Recetas Fitness",cat:"Mariscos",servings:2,time:12,diff:"Medio",ing:[{n:"salmon",c:"P"},{n:"miso blanco",c:"C"},{n:"miel",c:"C"},{n:"salsa de soja",c:"C"},{n:"aceite de sesamo",c:"C"},{n:"cebollin",c:"V"},{n:"sesamo",c:"C"}],fullIng:["2 filetes de salmón", "2 cdas de pasta de miso blanco", "1 cda de miel", "1 cda de soja baja en sodio", "1 cdta de aceite de sésamo Cebollín y sésamo para servir"],steps:["Mezcla miso, miel, soja y sésamo hasta pasta uniforme.", "Unta sobre la parte superior del salmón. Marina 20 minutos mínimo.", "Cocina a 190°C por 10-12 minutos sin voltear.", "Finaliza con cebollín y sésamo tostado."],tipText:"El miso blanco (shiro miso) es suave y dulce — perfecto para el salmón. Su sabor umami se intensifica con el calor."},
+{id:70,name:"Tacos de pescado baja style",book:"30 Recetas Fitness",cat:"Mariscos",servings:3,time:12,diff:"Medio",ing:[{n:"tilapia",c:"P"},{n:"comino",c:"C"},{n:"ajo",c:"V"},{n:"cayena",c:"C"},{n:"aceite en spray",c:"C"},{n:"tortillas de maiz",c:"O"},{n:"repollo",c:"V"},{n:"yogur griego",c:"L"},{n:"limon",c:"F"}],fullIng:["400g de tilapia o corvina en tiras", "1 cdta de comino, 1 cdta de ajo, 1/2 cdta de cayena", "Aceite en spray", "6 tortillas de maíz Repollo rallado, crema de yogur griego, salsa y", "limón"],steps:["Sazona el pescado con comino, ajo, cayena y sal. Rocía con spray.", "Cocina a 200°C por 6 minutos por lado hasta dorado.", "Calienta las tortillas en el air fryer 1 minuto.", "Arma los tacos con pescado, repollo, crema de yogur y salsa."],tipText:"Yogur griego como sustituto de la crema ácida tiene el mismo sabor y un tercio de la grasa."},
+{id:71,name:"Tofu crujiente con salsa teriyaki",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:20,diff:"Medio",ing:[{n:"tofu",c:"P"},{n:"maicena",c:"C"},{n:"salsa de soja",c:"C"},{n:"aceite en spray",c:"C"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"sesamo",c:"C"},{n:"cebollin",c:"V"}],fullIng:["400g de tofu firme extra (prensado y seco)", "2 cdas de maicena", "1 cda de soja baja en sodio", "Aceite en spray", "Salsa teriyaki: soja", "miel, jengibre, ajo maicena", "Sésamo y cebollín para servir"],steps:["Prensa el tofu 20 minutos, corta en cubos y seca muy bien.", "Revuelca en maicena y soja. Rocía con spray.", "Cocina a 200°C por 10 minutos, sacude y cocina 10 minutos más.", "Mezcla con la salsa teriyaki caliente al servir."],tipText:"El secreto del tofu crujiente es secarlo completamente y usar maicena. La humedad es su enemigo número uno."},
+{id:72,name:"Pimientos rellenos de quinoa y feta",book:"30 Recetas Fitness",cat:"Vegetariano",servings:4,time:20,diff:"Medio",ing:[{n:"pimientos",c:"V"},{n:"quinoa",c:"O"},{n:"queso feta",c:"L"},{n:"cebolla",c:"V"},{n:"ajo",c:"V"},{n:"tomate",c:"V"},{n:"oregano",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["4 pimientos medianos (cualquier color)", "150g de quinoa cocida", "80g de queso feta desmenuzado", "1/2 cebolla picada, 1 diente de ajo", "Tomate en cubos, orégano y aceite en spray"],steps:["Corta la tapa de los pimientos y retira las semillas.", "Mezcla la quinoa con feta, cebolla, tomate, ajo y orégano.", "Rellena los pimientos y coloca en el air fryer. Cocina a 185°C por 18-20 minutos hasta que los pimientos estén tiernos."],tipText:"La quinoa es proteína completa — contiene los 9 aminoácidos esenciales, única entre los granos."},
+{id:73,name:"Champiñones portobello rellenos de espinaca",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:15,diff:"Medio",ing:[{n:"champiñones portobello",c:"V"},{n:"espinaca",c:"V"},{n:"queso ricotta",c:"L"},{n:"queso parmesano",c:"L"},{n:"ajo",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite en spray",c:"C"}],fullIng:["4 champiñones portobello grandes", "150g de espinacas baby salteadas", "100g de queso ricotta o campesino", "2 cdas de parmesano rallado", "2 dientes de ajo, sal", "pimienta y aceite en spray"],steps:["Limpia los portobello y retira el tallo. Rocía con spray.", "Mezcla las espinacas (bien escurridas) con ricotta, ajo y sal.", "Rellena cada champiñón con la mezcla y espolvorea parmesano.", "Cocina a 185°C por 12- 15 minutos hasta que el queso dore."],tipText:"Escurrir bien las espinacas es clave — el exceso de agua convierte el relleno en líquido y empapa el champiñón."},
+{id:74,name:"Garbanzos crujientes con paprika",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:18,diff:"Fácil",ing:[{n:"garbanzos",c:"P"},{n:"paprika ahumada",c:"C"},{n:"ajo en polvo",c:"C"},{n:"comino",c:"C"},{n:"aceite en spray",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"yogur griego",c:"L"},{n:"limon",c:"F"}],fullIng:["400g de garbanzos cocidos (lata, bien secos)", "1 cdta de paprika ahumada", "1 cdta de ajo en polvo", "1/2 cdta de comino", "Aceite en spray, sal y pimienta", "Yogur griego y limón para servir"],steps:["Seca los garbanzos muy bien con papel absorbente — este paso es crítico.", "Mezcla con las especias y rocía con spray. Cocina a 200°C por 10 minutos, sacude la canasta.", "Cocina 8 minutos más hasta crujientes. Sirve sobre yogur con limón."],tipText:"Garbanzos completamente secos son la diferencia entre crujiente real y garbanzos gomosos. No escatimes en secado."},
+{id:75,name:"Coliflor al curry con garbanzos",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:22,diff:"Medio",ing:[{n:"coliflor",c:"V"},{n:"garbanzos",c:"P"},{n:"curry en polvo",c:"C"},{n:"curcuma",c:"C"},{n:"comino",c:"C"},{n:"aceite de oliva",c:"C"},{n:"yogur griego",c:"L"},{n:"cilantro",c:"V"}],fullIng:["1/2 coliflor en floretes", "200g de garbanzos cocidos", "1 cda de curry en polvo", "1 cdta de cúrcuma, 1 cdta de comino", "1 cda de aceite de oliva", "Yogur griego y cilantro para servir"],steps:["Mezcla la coliflor y los garbanzos con aceite y todas las especias.", "Extiende en una capa en el air fryer.", "Cocina a 195°C por 12 minutos, sacude bien. Cocina 10 minutos más hasta bordes dorados. Sirve con yogur y cilantro."],tipText:"La coliflor y los garbanzos juntos forman una proteína más completa — combinación clásica de la cocina india."},
+{id:76,name:"Bowl de quinoa con vegetales asados",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:20,diff:"Fácil",ing:[{n:"quinoa",c:"O"},{n:"zucchini",c:"V"},{n:"pimiento rojo",c:"V"},{n:"cebolla",c:"V"},{n:"queso feta",c:"L"},{n:"aceite de oliva",c:"C"},{n:"limon",c:"F"},{n:"oregano",c:"C"},{n:"tahini",c:"C"}],fullIng:["150g de quinoa cocida", "1 zucchini en cubos, 1 pimiento rojo, 1 cebolla", "100g de queso feta", "2 cdas de aceite de oliva", "Limón, orégano, sal y pimienta", "Hojas verdes y tahini opcional"],steps:["Mezcla los vegetales con aceite, orégano, sal y pimienta.", "Cocina a 195°C por 10 minutos, sacude y cocina 10 minutos más.", "Sirve la quinoa en un bowl con los vegetales encima.", "Añade el feta desmenuzado y exprime limón fresco."],tipText:"Asa más vegetales de los que necesitas — refrigerados duran 4 días y sirven para múltiples bowls durante la semana."},
+{id:77,name:"Berenjenas rellenas de lentejas",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:25,diff:"Medio",ing:[{n:"berenjena",c:"V"},{n:"lentejas",c:"P"},{n:"tomate",c:"V"},{n:"cebolla",c:"V"},{n:"ajo",c:"V"},{n:"comino",c:"C"},{n:"paprika",c:"C"},{n:"sal",c:"C"},{n:"aceite en spray",c:"C"},{n:"yogur griego",c:"L"},{n:"perejil",c:"V"}],fullIng:["2 berenjenas medianas", "150g de lentejas cocidas", "1 tomate picado, 1/4", "cebolla, 2 dientes de ajo", "Comino, paprika, sal y", "aceite en spray", "Yogur griego y perejil para servir"],steps:["Corta las berenjenas por la mitad a lo largo y marca la pulpa en cuadrícula. Rocía con spray.", "Cocina a 185°C por 10 minutos. Retira la pulpa dejando 1 cm de borde.", "Mezcla la pulpa picada con lentejas, tomate, cebolla, ajo y especias.", "Rellena las berenjenas y hornea 15 minutos más. Sirve con yogur y perejil."],tipText:"Marcar la pulpa en cuadrícula acelera la cocción y facilita retirarla sin romper la piel."},
+{id:78,name:"Espárragos con ajo y parmesano",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:10,diff:"Fácil",ing:[{n:"esparragos",c:"V"},{n:"ajo",c:"V"},{n:"queso parmesano",c:"L"},{n:"aceite en spray",c:"C"},{n:"limon",c:"F"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["400g de espárragos (tallos duros retirados)", "2 dientes de ajo laminados", "3 cdas de parmesano rallado", "Aceite en spray", "Jugo de limón, sal y pimienta"],steps:["Seca los espárragos y coloca en una sola capa.", "Rocía con aceite en spray y agrega el ajo laminado.", "Cocina a 200°C por 6-8 minutos según grosor. Espolvorea parmesano los últimos 2 minutos. Termina con limón."],tipText:"Los espárragos delgados se cocinan en 6 minutos; los gruesos en 10. Ajusta el tiempo según el grosor."},
+{id:79,name:"Tomates rellenos de atún y palta",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:12,diff:"Fácil",ing:[{n:"tomate",c:"V"},{n:"atun",c:"P"},{n:"palta",c:"F"},{n:"queso crema",c:"L"},{n:"limon",c:"F"},{n:"cebolla morada",c:"V"},{n:"cilantro",c:"V"},{n:"sal",c:"C"}],fullIng:["4 tomates medianos", "200g de atún en agua (lata, escurrido)", "1/2 palta en cubos", "2 cdas de queso crema light", "Jugo de limón, cebolla morada, cilantro, sal"],steps:["Corta la tapa de los tomates y retira las semillas con una cuchara.", "Mezcla el atún con palta, queso crema, limón, cebolla y cilantro.", "Rellena cada tomate con la mezcla. Cocina a 180°C por 10-12 minutos hasta que el tomate esté tierno."],tipText:"Escurre muy bien el atún y retira el líquido de los tomates — el exceso de agua arruina el relleno."},
+{id:80,name:"Ensalada césar con pollo crocante",book:"30 Recetas Fitness",cat:"Vegetariano",servings:2,time:18,diff:"Medio",ing:[{n:"pechuga de pollo",c:"P"},{n:"panko",c:"O"},{n:"ajo en polvo",c:"C"},{n:"aceite en spray",c:"C"},{n:"lechuga romana",c:"V"},{n:"yogur",c:"L"},{n:"queso parmesano",c:"L"}],fullIng:["300g de pechuga de pollo en tiras", "2 cdas de panko, 1 cdta de ajo en polvo", "Aceite en spray", "4 tazas de lechuga romana Aderezo César light (yogur, ajo, anchoa, limón parmesano) Parmesano en lascas para servir"],steps:["Mezcla el pollo con panko, ajo en polvo, sal y pimienta. Rocía con spray.", "Cocina a 200°C por 9 minutos, voltea y cocina 9 minutos más.", "Prepara el aderezo mezclando yogur, ajo, limón, anchoa y parmesano.", "Sirve la lechuga con el aderezo, el pollo crocante encima y lascas de parmesano."],tipText:"El yogur griego como base del aderezo César tiene la misma cremosidad con un tercio de la grasa de la mayonesa."},
+
+{id:81,name:"Muffins de huevo y espinacas",book:"50 Recetas 20min",cat:"Desayuno",servings:6,time:18,diff:"Fácil",ing:[{n:"huevos",c:"P"},{n:"espinaca",c:"V"},{n:"tomates cherry",c:"V"},{n:"cebolla",c:"V"},{n:"queso feta",c:"L"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["6 huevos grandes", "1 taza de espinacas frescas picadas", "1/2 taza de tomates cherry cortados por la mitad", "1/4 taza de cebolla picada", "1/4 taza de queso feta desmenuzado", "Sal y pimienta al gusto", "Aceite en spray o un poco de aceite de oliva para engrasar"],steps:["Precalienta la AirFryer a 180°C y engrasa los moldes para muffins.", "Bate los huevos y añade las espinacas, los tomates, la cebolla y el queso.", "Sazona con sal y pimienta y mezcla bien. Reparte la mezcla en los moldes.", "Cocina en la AirFryer de 15 a 18 minutos o hasta que estén cuajados.", "Deja enfriar un poco antes de servir."],tipText:""},
+{id:82,name:"Pan de calabacín con nueces",book:"50 Recetas 20min",cat:"Desayuno",servings:2,time:20,diff:"Fácil",ing:[{n:"calabacin",c:"V"},{n:"huevo",c:"P"},{n:"harina de almendras",c:"O"},{n:"nueces",c:"O"},{n:"sal",c:"C"},{n:"bicarbonato",c:"C"}],fullIng:["1 taza de calabacín rallado y exprimido", "1 huevo grande", "1 taza de harina de almendras", "1/4 taza de nueces picadas", "1/4 cucharadita de sal", "1/2 cucharadita de bicarbonato de sodio"],steps:["Combina el calabacín, el huevo, la harina de almendras, las nueces, la sal y el bicarbonato en un tazón.", "Transfiere la mezcla a un molde pequeño que quepa en la freidora de aire.", "Cocina en la freidora de aire a 160°C durante unos 20 minutos, o hasta que al insertar un palillo, este salga limpio.", "Deja enfriar antes de cortar."],tipText:""},
+{id:83,name:"Mini frittatas de verduras",book:"50 Recetas 20min",cat:"Desayuno",servings:6,time:18,diff:"Fácil",ing:[{n:"huevos",c:"P"},{n:"pimiento",c:"V"},{n:"tomate",c:"V"},{n:"espinaca",c:"V"},{n:"queso cheddar",c:"L"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["6 huevos", "1/2 taza de verduras picadas (pimiento morrón, tomate, espinaca)", "1/4 taza de queso cheddar rallado (opcional)", "Sal y pimienta al gusto"],steps:["Bate los huevos con sal y pimienta.", "Añade las verduras picadas y el queso.", "Vierte la mezcla en moldes para muffins engrasados.", "Cocina en la freidora de aire a 180°C durante unos 15 minutos o hasta que las frittatas estén firmes.", "Sirve calientes."],tipText:""},
+{id:84,name:"Buñuelos de ricotta y limón",book:"50 Recetas 20min",cat:"Postre",servings:2,time:17,diff:"Medio",ing:[{n:"queso ricotta",c:"L"},{n:"huevo",c:"P"},{n:"limon",c:"F"},{n:"edulcorante",c:"C"},{n:"harina de almendras",c:"O"}],fullIng:["1 taza de queso ricotta", "1 huevo grande", "Ralladura de 1 limón", "1 cucharada de edulcorante (apto para diabéticos)", "1/2 taza de harina de almendras"],steps:["Mezcla el queso ricotta, el huevo, la ralladura de limón, el edulcorante y la harina de almendras hasta formar una masa suave.", "Vierte cucharadas de masa en moldes para muffins engrasados.", "Cocina en una freidora de aire a 180°C (350°F) durante unos 12 minutos o hasta que estén dorados.", "Deja enfriar un poco antes de servir."],tipText:""},
+{id:85,name:"Chips de manzana y canela",book:"50 Recetas 20min",cat:"Postre",servings:2,time:15,diff:"Fácil",ing:[{n:"manzana",c:"F"},{n:"canela",c:"C"},{n:"aceite en aerosol",c:"C"}],fullIng:["2 manzanas grandes cortadas en rodajas finas", "1/2 cucharadita de canela molida", "Aceite en aerosol o un poco de aceite de coco para engrasar"],steps:["Mezcla las rodajas de manzana con canela.", "Engrasa ligeramente la cesta de la AirFryer.", "Coloca las rodajas de manzana en la cesta, sin superponerlas.", "Cocina en la AirFryer a 160°C durante 8-10 minutos, hasta que estén crujientes.", "Deja enfriar antes de servir."],tipText:""},
+{id:86,name:"Galletas de avena y arándanos",book:"50 Recetas 20min",cat:"Desayuno",servings:2,time:15,diff:"Fácil",ing:[{n:"avena",c:"O"},{n:"arandanos",c:"F"},{n:"platano maduro",c:"F"},{n:"huevo",c:"P"},{n:"leche de almendras",c:"L"},{n:"vainilla",c:"C"},{n:"polvo de hornear",c:"C"}],fullIng:["1 taza de avena arrollada", "1/2 taza de arándanos frescos", "1 plátano maduro machacado", "1 huevo", "1/4 taza de leche de almendras", "1 cucharadita de extracto de vainilla", "1/2 cucharadita de polvo para hornear"],steps:["Mezcla todos los ingredientes hasta formar una masa suave.", "Coloca cucharadas de masa en moldes para muffins engrasados.", "Cocina en una freidora de aire a 180°C durante unos 15 minutos.", "Deja enfriar antes de servir."],tipText:""},
+{id:87,name:"Churros de quinoa",book:"50 Recetas 20min",cat:"Postre",servings:2,time:15,diff:"Medio",ing:[{n:"quinoa",c:"O"},{n:"huevo",c:"P"},{n:"azucar de coco",c:"C"},{n:"canela",c:"C"}],fullIng:["1 taza de quinua cocida", "1 huevo", "1/4 taza de azúcar de coco", "1 cucharadita de canela", "Aceite en aerosol para engrasar"],steps:["Mezcla la quinoa cocida con el huevo, el azúcar de coco y la canela hasta formar una masa moldeable.", "Forma tiras largas, como churros.", "Engrasa ligeramente la cesta de la AirFryer y coloca los churros dentro.", "Cocina en la AirFryer a 180°C durante unos 10 minutos, hasta que estén crujientes y dorados.", "Espolvorea con más canela y azúcar de coco, si lo deseas, y sirve caliente."],tipText:""},
+{id:88,name:"Tostadas francesas de banano",book:"50 Recetas 20min",cat:"Desayuno",servings:2,time:15,diff:"Fácil",ing:[{n:"banano",c:"F"},{n:"huevos",c:"P"},{n:"canela",c:"C"},{n:"leche de almendras",c:"L"},{n:"pan",c:"O"},{n:"aceite de coco",c:"C"}],fullIng:["2 bananos maduros machacados", "2 huevos", "1 cucharadita de canela molida", "1/4 taza de leche de almendras sin azúcar", "4 rebanadas de pan sin gluten", "Aceite de coco para pincelar"],steps:["Bate los huevos con la leche de almendras, la canela y el plátano machacado hasta obtener una mezcla homogénea.", "Sumerge cada rebanada de pan en la mezcla, cubriéndola bien por ambos lados.", "Unta la cesta de la AirFryer con aceite de coco y coloca las rebanadas de pan remojadas dentro.", "Cocina a 180°C durante 10 minutos, dándoles la vuelta a la mitad del tiempo, hasta que las tostadas estén doradas y crujientes.", "Sirve caliente."],tipText:""},
+{id:89,name:"Hamburguesas de salmón con cilantro",book:"50 Recetas 20min",cat:"Mariscos",servings:2,time:20,diff:"Medio",ing:[{n:"salmon",c:"P"},{n:"cebolla roja",c:"V"},{n:"cilantro",c:"V"},{n:"mostaza",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["500g de salmón sin piel finamente picado", "1/4 taza de cebolla roja picada", "2 cucharadas de cilantro fresco picado", "1 cucharada de mostaza de Dijon", "Sal y pimienta al gusto", "Aceite de coco o aceite de oliva para engrasar"],steps:["Mezcla el salmón picado, la cebolla roja, el cilantro, la mostaza de Dijon, la sal y la pimienta en un bol.", "Forma las hamburguesas con la mezcla.", "Engrasa ligeramente la cesta de la AirFryer.", "Coloca las hamburguesas en la AirFryer y cocina a 180°C durante unos 10 minutos, dándoles la vuelta a la mitad del tiempo hasta que estén doradas y bien cocidas.", "Sírvelas calientes."],tipText:""},
+{id:90,name:"Buñuelos de garbanzos",book:"50 Recetas 20min",cat:"Vegetariano",servings:2,time:20,diff:"Fácil",ing:[{n:"garbanzos",c:"P"},{n:"cebolla",c:"V"},{n:"ajo",c:"V"},{n:"perejil",c:"V"},{n:"comino",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["1 taza de garbanzos cocidos y escurridos", "1/2 cebolla picada", "2 dientes de ajo picados", "1/4 taza de perejil fresco picado", "1 cucharadita de comino molido", "Sal y pimienta al gusto", "Aceite de oliva para engrasar"],steps:["En un procesador de alimentos, combina los garbanzos, la cebolla, el ajo, el perejil, el comino, la sal y la pimienta. Tritura hasta obtener una mezcla homogénea.", "Forma pequeñas hamburguesas con la mezcla.", "Engrasa ligeramente la cesta de la AirFryer.", "Coloca las hamburguesas en la AirFryer y cocínalas a 200°C durante unos 10 minutos, dándoles la vuelta a la mitad del tiempo, hasta que estén doradas y crujientes.", "Sírvelas calientes."],tipText:""},
+{id:91,name:"Pollo con pesto y tomates",book:"50 Recetas 20min",cat:"Pollo",servings:2,time:20,diff:"Fácil",ing:[{n:"pechuga de pollo",c:"P"},{n:"pesto",c:"C"},{n:"tomates cherry",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["4 pechugas de pollo deshuesadas y sin piel", "1/2 taza de pesto", "1 taza de tomates cherry cortados por la mitad", "Sal y pimienta al gusto", "Aceite de oliva para engrasar"],steps:["Sazona el pollo con sal y pimienta y cúbrelo con pesto.", "Coloca el pollo y los tomates en la cesta de la AirFryer.", "Cocina a 180°C durante unos 12 minutos o hasta que el pollo esté bien cocido.", "Sirve caliente."],tipText:""},
+{id:92,name:"Rollo de espinacas y queso feta",book:"50 Recetas 20min",cat:"Vegetariano",servings:4,time:18,diff:"Fácil",ing:[{n:"tortillas",c:"O"},{n:"espinaca",c:"V"},{n:"queso feta",c:"L"},{n:"pimiento rojo",c:"V"},{n:"cebolla roja",c:"V"},{n:"aceite de oliva",c:"C"}],fullIng:["4 tortillas (opciones sin gluten si es necesario)", "1 taza de espinaca fresca", "1/2 taza de queso feta desmenuzado", "1/4 taza de pimiento rojo picado", "1/4 taza de cebolla roja picada", "Aceite de oliva para untar"],steps:["Distribuye las espinacas, el queso feta, el pimiento morrón y la cebolla uniformemente sobre las tortillas.", "Enróllalas firmemente.", "Unta ligeramente el exterior de las tortillas con aceite de oliva.", "Coloca los rollos en la freidora de aire y cocínalos a 180°C durante unos 8 minutos, hasta que estén crujientes.", "Córtalos por la mitad y sírvelos calientes."],tipText:""},
+{id:93,name:"Ensalada de quinoa con verduras asadas",book:"50 Recetas 20min",cat:"Vegetariano",servings:4,time:18,diff:"Fácil",ing:[{n:"quinoa",c:"O"},{n:"calabacin",c:"V"},{n:"berenjena",c:"V"},{n:"pimientos",c:"V"},{n:"aceite de oliva",c:"C"},{n:"limon",c:"F"},{n:"menta",c:"V"}],fullIng:["1 taza de quinoa cocida", "1 taza de verduras mixtas (calabacín, berenjena, pimientos morrones) cortadas en cubitos", "1/4 taza de aceite de oliva", "Jugo de 1 limón", "Sal y pimienta al gusto", "Hojas de menta para decorar"],steps:["Coloca las verduras en la AirFryer y rocía con un chorrito de aceite de oliva. Sazona con sal y pimienta.", "Cocina en la AirFryer a 200°C durante unos 15 minutos o hasta que estén doradas y tiernas.", "Mezcla las verduras asadas con la quinoa en un tazón grande. Añade el jugo de limón y el aceite de oliva restante.", "Rectifica de sal y pimienta. Decora con hojas de menta fresca antes de servir."],tipText:""},
+{id:94,name:"Filete de coliflor",book:"50 Recetas 20min",cat:"Vegetariano",servings:4,time:20,diff:"Fácil",ing:[{n:"coliflor",c:"V"},{n:"aceite de oliva",c:"C"},{n:"paprika",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1 cabeza grande de coliflor", "2 cucharadas de aceite de oliva", "1 cucharadita de pimentón", "Sal y pimienta al gusto"],steps:["Corta la coliflor en rodajas gruesas, manteniendo la base intacta para que no se deshagan.", "Unta cada filete con aceite de oliva y sazona con pimentón, sal y pimienta.", "Coloca en la freidora de aire y cocina a 200°C durante unos 12 minutos, dándoles la vuelta a la mitad, hasta que estén doradas y tiernas.", "Sirve caliente."],tipText:""},
+{id:95,name:"Tacos de pollo desmenuzado",book:"50 Recetas 20min",cat:"Pollo",servings:4,time:20,diff:"Fácil",ing:[{n:"pechuga de pollo",c:"P"},{n:"salsa barbacoa",c:"C"},{n:"tortillas de maiz",c:"O"},{n:"repollo morado",c:"V"},{n:"cilantro",c:"V"},{n:"cebolla morada",c:"V"},{n:"limon",c:"F"}],fullIng:["2 pechugas de pollo", "1/2 taza de salsa barbacoa", "4 tortillas de maíz (sin gluten si es necesario)", "1/2 taza de repollo morado rallado", "1/4 taza de cilantro fresco picado", "1/4 taza de cebolla morada picada", "Limón para servir"],steps:["Cocina el pollo en la freidora de aire a 180°C durante unos 12 minutos o hasta que esté completamente cocido.", "Desmenuza el pollo y mézclalo con la salsa barbacoa.", "Calienta las tortillas en la freidora de aire durante 2 minutos.", "Arma los tacos con el pollo, la col, el cilantro y la cebolla.", "Sirve con limón."],tipText:""},
+{id:96,name:"Albóndigas de pavo con salsa de tomate",book:"50 Recetas 20min",cat:"Carnes",servings:4,time:20,diff:"Fácil",ing:[{n:"carne molida",c:"P"},{n:"cebolla",c:"V"},{n:"ajo",c:"V"},{n:"harina de avena",c:"O"},{n:"huevo",c:"P"},{n:"oregano",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"salsa de tomate",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["500g de carne molida (de pavo)", "1/4 taza de cebolla picada", "1 diente de ajo picado", "1/4 taza de harina de avena", "1 huevo", "1 cucharadita de orégano seco", "Sal y pimienta al gusto", "1 taza de salsa de tomate sin azúcar", "Aceite de oliva para untar"],steps:["Mezcla el pavo, la cebolla, el ajo, la harina de avena, el huevo, el orégano, la sal y la pimienta.", "Forma pequeñas albóndigas con la mezcla.", "Engrasa la cesta de la freidora de aire y coloca las albóndigas dentro.", "Cocina a 180°C durante 10 minutos, luego agrega la salsa de tomate y cocina durante 5 minutos más.", "Sirve caliente."],tipText:""},
+{id:97,name:"Filete de tilapia con costra de parmesano",book:"50 Recetas 20min",cat:"Mariscos",servings:4,time:20,diff:"Fácil",ing:[{n:"tilapia",c:"P"},{n:"queso parmesano",c:"L"},{n:"harina de almendras",c:"O"},{n:"ajo en polvo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["4 filetes de tilapia", "1/2 taza de queso parmesano rallado", "1/4 taza de harina de almendras", "1 cucharadita de ajo en polvo", "Sal y pimienta al gusto", "Aceite de oliva para engrasar"],steps:["Mezcla el queso parmesano, la harina de almendras, el ajo en polvo, la sal y la pimienta.", "Cubre cada filete con la mezcla de parmesano, cubriendo ambos lados.", "Engrasa la cesta de la freidora de aire y coloca los filetes dentro.", "Cocina a 200°C durante unos 12 minutos, o hasta que esté dorado y el pescado esté bien cocido.", "Sirve caliente."],tipText:""},
+{id:98,name:"Pollo teriyaki",book:"50 Recetas 20min",cat:"Pollo",servings:4,time:20,diff:"Medio",ing:[{n:"pechuga de pollo",c:"P"},{n:"salsa teriyaki",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"aceite de sesamo",c:"C"},{n:"sesamo",c:"C"}],fullIng:["4 pechugas de pollo deshuesadas y sin piel", "1/2 taza de salsa teriyaki (sin azúcar, si está disponible)", "1 cucharada de jengibre fresco rallado", "1 diente de ajo picado", "1 cucharada de aceite de sésamo", "Semillas de sésamo para decoración"],steps:["En un tazón, mezcla la salsa teriyaki, el jengibre, el ajo y el aceite de sésamo.", "Marina el pollo en la mezcla durante al menos 30 minutos.", "Coloca el pollo en la cesta de la freidora de aire, reservando la marinada.", "Cocina a 180°C durante unos 12 minutos, dándole la vuelta a la mitad del tiempo.", "Mientras tanto, reduce el resto de la marinada en una cacerola hasta que espese.", "Sirve el pollo con la salsa reducida y espolvorea con semillas de sésamo."],tipText:""},
+{id:99,name:"Espárragos envueltos en jamón",book:"50 Recetas 20min",cat:"Snack",servings:4,time:20,diff:"Fácil",ing:[{n:"esparragos",c:"V"},{n:"jamon",c:"P"},{n:"aceite de oliva",c:"C"}],fullIng:["16 espárragos, con los extremos recortados", "8 lonchas de jamón", "Aceite de oliva"],steps:["Envuelve cada par de espárragos con una loncha de jamón.", "Unta ligeramente con aceite de oliva.", "Coloca los espárragos en la cesta de la freidora de aire.", "Cocina a 200°C durante unos 8 minutos o hasta que el jamón esté crujiente.", "Sirve caliente."],tipText:""},
+{id:100,name:"Tarta de champiñones y espinacas",book:"50 Recetas 20min",cat:"Vegetariano",servings:4,time:20,diff:"Medio",ing:[{n:"champiñones",c:"V"},{n:"espinaca",c:"V"},{n:"cebolla",c:"V"},{n:"huevos",c:"P"},{n:"crema espesa",c:"L"},{n:"queso rallado",c:"L"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["1 taza de champiñones rebanados", "1 taza de espinacas frescas", "1/2 cebolla picada", "4 huevos", "1/2 taza de crema espesa", "1/2 taza de queso rallado (opcional)", "Sal y pimienta al gusto", "Aceite de oliva"],steps:["Saltea la cebolla, los champiñones y las espinacas en un poco de aceite de oliva hasta que se ablanden.", "Bate los huevos con la nata, la sal y la pimienta.", "Mezcla las verduras salteadas y el queso rallado con la mezcla de huevo.", "Vierte la mezcla en una fuente para horno que quepa en la freidora de aire.", "Cocina a 160°C durante unos 20 minutos o hasta que la tarta esté firme y dorada.", "Deja enfriar un poco antes de servir."],tipText:""},
+{id:101,name:"Pescado envuelto en hojas de plátano",book:"50 Recetas 20min",cat:"Mariscos",servings:4,time:20,diff:"Medio",ing:[{n:"pescado blanco",c:"P"},{n:"hojas de platano",c:"O"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"cilantro",c:"V"}],fullIng:["4 filetes de pescado blanco", "4 hojas de plátano (o papel aluminio si no hay)", "1 limón en rodajas", "2 dientes de ajo en rodajas", "Sal y pimienta al gusto", "Cilantro fresco para decorar"],steps:["Sazona los filetes de pescado con sal y pimienta.", "Coloca cada filete sobre una hoja de plátano, añade rodajas de limón y ajo por encima.", "Dobla los filetes con las hojas, doblando los bordes para sellar.", "Coloca los paquetes en la freidora de aire. Cocina a 180°C durante unos 12 minutos.", "Abre los paquetes con cuidado para evitar quemaduras por el vapor.", "Decora con cilantro fresco y sirve inmediatamente."],tipText:""},
+{id:102,name:"Lasaña de berenjena",book:"50 Recetas 20min",cat:"Vegetariano",servings:4,time:20,diff:"Medio",ing:[{n:"berenjena",c:"V"},{n:"salsa de tomate",c:"C"},{n:"queso ricotta",c:"L"},{n:"queso mozzarella",c:"L"},{n:"queso parmesano",c:"L"},{n:"huevo",c:"P"},{n:"oregano",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 berenjenas grandes, cortadas en rodajas finas", "2 tazas de salsa de tomate sin azúcar", "1 taza de queso ricotta", "1/2 taza de queso mozzarella rallado (opcional)", "1/4 taza de queso parmesano rallado", "1 huevo", "1 cucharadita de orégano seco", "Sal y pimienta al gusto", "Aceite de oliva para engrasar"],steps:["Precalienta la AirFryer a 180°C.", "Sazona las rodajas de berenjena con sal y pimienta y ásalas en la AirFryer durante 5 minutos, hasta que estén tiernas.", "En un bol, mezcla la ricotta, el huevo, el orégano, la sal y la pimienta.", "En un plato apto para la AirFryer, arma la lasaña: empieza con una capa de salsa de tomate, seguida de una capa de berenjena y, por último, la mezcla de ricotta. Repite las capas, terminando con la salsa de tomate. Cubre con mozzarella y parmesano rallado.", "Cocina en la AirFryer a 180°C durante 15-20 minutos, hasta que burbujee y esté dorada.", "Deja reposar unos minutos antes de servir."],tipText:""},
+{id:103,name:"Muslos de pollo con romero y ajo",book:"50 Recetas 20min",cat:"Pollo",servings:4,time:20,diff:"Medio",ing:[{n:"muslos de pollo",c:"P"},{n:"ajo",c:"V"},{n:"romero",c:"C"},{n:"limon",c:"F"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["4 muslos de pollo", "4 dientes de ajo picados", "2 cucharadas de romero fresco picado", "Jugo de 1 limón", "Sal y pimienta al gusto", "Aceite de oliva"],steps:["Sazona el pollo con sal, pimienta, ajo, romero y jugo de limón. Déjalo marinar al menos 30 minutos.", "Unta con aceite de oliva y colócalo en la cesta de la AirFryer.", "Cocina a 180°C durante 25 minutos, dándole la vuelta a la mitad del tiempo, hasta que esté dorado y bien cocido.", "Sírvelo caliente."],tipText:""},
+{id:104,name:"Lomo de cerdo con salsa de mostaza",book:"50 Recetas 20min",cat:"Carnes",servings:4,time:20,diff:"Medio",ing:[{n:"lomo de cerdo",c:"P"},{n:"mostaza",c:"C"},{n:"miel",c:"C"},{n:"ajo",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["1 lomo de cerdo (aproximadamente 500g)", "2 cucharadas de mostaza de Dijon", "2 cucharadas de miel (o edulcorante sin azúcar adecuado)", "2 dientes de ajo picados", "Sal y pimienta al gusto", "Aceite de oliva para engrasar"],steps:["Sazona el lomo de cerdo con sal, pimienta, ajo, mostaza y miel. Déjalo marinar al menos 30 minutos.", "Engrasa ligeramente la cesta de la AirFryer con aceite de oliva.", "Coloca el lomo en la AirFryer y cocina a 180°C durante 25 minutos, dándole la vuelta a la mitad del tiempo, hasta que esté dorado y bien cocido.", "Déjalo reposar unos minutos antes de cortarlo y servirlo."],tipText:""},
+{id:105,name:"Shakshuka",book:"50 Recetas 20min",cat:"Desayuno",servings:4,time:20,diff:"Medio",ing:[{n:"huevos",c:"P"},{n:"cebolla",c:"V"},{n:"pimiento rojo",c:"V"},{n:"ajo",c:"V"},{n:"tomates",c:"V"},{n:"comino",c:"C"},{n:"pimenton",c:"C"},{n:"cilantro",c:"V"},{n:"aceite de oliva",c:"C"}],fullIng:["4 huevos", "1 cebolla picada", "1 pimiento rojo picado", "2 dientes de ajo picados", "1 lata (400g) de tomates pelados", "1 cucharadita de comino molido", "1 cucharadita de pimentón", "Sal y pimienta al gusto", "Cilantro fresco para decorar", "Aceite de oliva para saltear"],steps:["Saltea la cebolla, el pimiento morrón y el ajo en aceite de oliva hasta que se ablanden. Añade los tomates, el comino, el pimentón, la sal y la pimienta.", "Cocina hasta que espese un poco. Transfiere la salsa a un plato apto para la freidora de aire. Haz pequeños agujeros en la salsa y llena con los huevos.", "Cocina a 180°C durante 10-15 minutos, hasta que los huevos estén cocidos a tu gusto.", "Decora con cilantro fresco y sirve caliente."],tipText:""},
+{id:106,name:"Fajitas de pollo",book:"50 Recetas 20min",cat:"Pollo",servings:2,time:20,diff:"Fácil",ing:[{n:"pechuga de pollo",c:"P"},{n:"pimiento rojo",c:"V"},{n:"pimiento verde",c:"V"},{n:"cebolla roja",c:"V"},{n:"aceite de oliva",c:"C"},{n:"comino",c:"C"},{n:"pimenton",c:"C"},{n:"cayena",c:"C"},{n:"tortillas",c:"O"}],fullIng:["2 pechugas de pollo cortadas en tiras", "1 pimiento rojo, cortado en tiras", "1 pimiento verde, cortado en tiras", "1 cebolla roja, cortada en tiras", "2 cucharadas de aceite de oliva", "1 cucharadita de comino molido", "1 cucharadita de pimentón", "1/2 cucharadita de pimienta de cayena (opcional)", "Sal y pimienta al gusto"],steps:["Sazona el pollo con sal, pimienta, comino, pimentón y pimienta de cayena.", "Mezcla el pollo con los pimientos y la cebolla, rociando con aceite de oliva.", "Coloca la mezcla en la cesta de la AirFryer y cocina a 200°C durante unos 10 minutos, removiendo a la mitad, hasta que el pollo esté bien cocido y las verduras ligeramente caramelizadas.", "Sirve con tortillas sin gluten y tus guarniciones favoritas."],tipText:""},
+{id:107,name:"Chips de col rizada",book:"50 Recetas 20min",cat:"Snack",servings:4,time:13,diff:"Fácil",ing:[{n:"kale",c:"V"},{n:"aceite de oliva",c:"C"},{n:"sal",c:"C"}],fullIng:["1 manojo de kale o col rizada", "1 cucharada de aceite de oliva", "Sal al gusto"],steps:["Lava y seca bien las hojas de kale.", "Córtalas en trozos medianos, retirando los tallos.", "Mezcla la kale con aceite de oliva y sal hasta que esté bien cubierta.", "Coloca las hojas en la cesta de la AirFryer en una sola capa.", "Cocina a 160°C durante unos 8 minutos, removiendo a la mitad del tiempo, hasta que estén crujientes.", "Deja enfriar antes de servir."],tipText:""},
+{id:108,name:"Tortas de coco",book:"50 Recetas 20min",cat:"Snack",servings:4,time:17,diff:"Fácil",ing:[{n:"coco rallado",c:"O"},{n:"harina de almendras",c:"O"},{n:"edulcorante",c:"C"},{n:"huevo",c:"P"},{n:"vainilla",c:"C"}],fullIng:["1 taza de coco rallado sin azúcar", "1/4 taza de harina de almendras", "1/4 taza de eritritol (u otro edulcorante apto para diabéticos)", "1 huevo", "1 cucharadita de extracto de vainilla"],steps:["Mezcla todos los ingredientes hasta formar una masa suave.", "Forma bolitas con las manos y colócalas en la cesta de la AirFryer.", "Cocina a 180°C durante unos 12 minutos o hasta que estén doradas.", "Deja enfriar antes de servir."],tipText:""},
+{id:109,name:"Palitos de zanahoria con salsa de palta",book:"50 Recetas 20min",cat:"Snack",servings:2,time:15,diff:"Fácil",ing:[{n:"zanahoria",c:"V"},{n:"aceite de oliva",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"palta",c:"F"},{n:"limon",c:"F"}],fullIng:["4 zanahorias cortadas en palitos", "1 cucharada de aceite de oliva", "Sal y pimienta al gusto", "1 palta maduro", "Jugo de 1 limón", "Sal al gusto"],steps:["Mezcla los palitos de zanahoria con aceite de oliva, sal y pimienta.", "Colócalos en la cesta de la AirFryer y cocínalos a 200°C durante unos 10 minutos, hasta que estén tiernos y ligeramente dorados.", "Mientras tanto, machaca el palta con jugo de limón y sal hasta obtener una mezcla cremosa.", "Sirve los palitos de zanahoria con la salsa de palta."],tipText:""},
+{id:110,name:"Bolitas de queso con hierbas",book:"50 Recetas 20min",cat:"Snack",servings:10,time:20,diff:"Fácil",ing:[{n:"queso",c:"L"},{n:"huevo",c:"P"},{n:"harina de almendras",c:"O"},{n:"hierbas secas",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1 taza de queso rallado (parmesano, mozzarella o una mezcla)", "1 huevo", "1/4 taza de harina de almendras", "1 cucharadita de hierbas secas (orégano, albahaca, tomillo)", "Sal y pimienta al gusto"],steps:["Mezcla todos los ingredientes hasta formar una masa suave.", "Forma bolitas con la masa.", "Colócalas en la cesta de la AirFryer.", "Cocina a 180°C durante unos 10 minutos o hasta que estén doradas y firmes.", "Deja enfriar un poco antes de servir."],tipText:""},
+{id:111,name:"Aceitunas sazonadas y asadas",book:"50 Recetas 20min",cat:"Snack",servings:4,time:15,diff:"Fácil",ing:[{n:"aceitunas",c:"O"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"aceite de oliva",c:"C"},{n:"romero",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 tazas de aceitunas variadas (verdes y negras)", "2 dientes de ajo laminados", "1 cucharadita de ralladura de limón", "1 cucharada de aceite de oliva", "1 cucharadita de romero fresco picado", "Pimienta al gusto"],steps:["Mezcla las aceitunas, el ajo, la ralladura de limón, el aceite de oliva, el romero y la pimienta en un bol.", "Coloca la mezcla en la cesta de la AirFryer.", "Cocina a 180°C durante 10 minutos, removiendo a la mitad.", "Sirve caliente o a temperatura ambiente."],tipText:""},
+{id:112,name:"Muslos de pollo con salsa picante",book:"50 Recetas 20min",cat:"Pollo",servings:4,time:20,diff:"Medio",ing:[{n:"pollo desmenuzado",c:"P"},{n:"queso crema",c:"L"},{n:"harina de almendras",c:"O"},{n:"huevo",c:"P"},{n:"harina de linaza",c:"O"},{n:"salsa picante",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 tazas de pollo desmenuzado", "1/2 taza de queso crema sin lactosa (o queso crema normal)", "1/2 taza de harina de almendras", "1 huevo", "1/2 taza de harina de linaza (para empanizar)", "1/2 taza de salsa picante (sin azúcar)", "Sal y pimienta al gusto"],steps:["Mezcla el pollo desmenuzado con el queso crema, sal y pimienta.", "Forma croquetas pequeñas con la mezcla.", "Reboza las croquetas en huevo batido y luego en harina de linaza.", "Colócalas en la cesta de la freidora de aire y cocínalas a 180°C durante 15 minutos o hasta que estén doradas y crujientes.", "Sírvelas con salsa picante."],tipText:""},
+{id:113,name:"Mini pizzas de berenjena",book:"50 Recetas 20min",cat:"Vegetariano",servings:4,time:20,diff:"Fácil",ing:[{n:"berenjena",c:"V"},{n:"salsa de tomate",c:"C"},{n:"queso mozzarella",c:"L"},{n:"tomates cherry",c:"V"},{n:"albahaca",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aceite de oliva",c:"C"}],fullIng:["1 berenjena grande, cortada en rodajas gruesas", "1/2 taza de salsa de tomate sin azúcar", "1 taza de queso mozzarella rallado (o queso sin lactosa)", "1/4 taza de tomates cherry, cortados por la mitad", "Hojas de albahaca para decorar", "Sal y pimienta al gusto", "Aceite de oliva"],steps:["Unta las rodajas de berenjena con aceite de oliva y sazónalas con sal y pimienta.", "Cocina en la freidora de aire a 180°C durante 5 minutos.", "Retira, unta la salsa de tomate, el queso y los tomates cherry sobre cada rodaja.", "Vuelve a colocarlas en la freidora de aire y cocina durante 5 minutos más o hasta que el queso se derrita y se dore.", "Decora con hojas de albahaca y sirve caliente."],tipText:""},
+{id:114,name:"Brochetas caprese",book:"50 Recetas 20min",cat:"Snack",servings:8,time:18,diff:"Fácil",ing:[{n:"tomates cherry",c:"V"},{n:"queso mozzarella",c:"L"},{n:"albahaca",c:"V"},{n:"aceite de oliva",c:"C"},{n:"vinagre balsamico",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["16 tomates cherry", "16 bolitas de queso mozzarella de búfala", "Hojas de albahaca fresca", "Aceite de oliva", "Sal y pimienta al gusto", "Vinagre balsámico para rociar"],steps:["Arma las brochetas alternando tomates, bolitas de queso y hojas de albahaca.", "Pincela con aceite de oliva y sazona con sal y pimienta.", "Coloca en la cesta de la AirFryer y cocina a 180°C durante 8 minutos.", "Rocía con vinagre balsámico antes de servir."],tipText:""},
+{id:115,name:"Manzanas al horno con canela",book:"50 Recetas 20min",cat:"Postre",servings:4,time:20,diff:"Fácil",ing:[{n:"manzana",c:"F"},{n:"canela",c:"C"},{n:"edulcorante",c:"C"},{n:"nueces",c:"O"},{n:"aceite de coco",c:"C"}],fullIng:["4 manzanas, cortadas por la mitad y sin corazón", "1 cucharadita de canela molida", "2 cucharadas de edulcorante adecuado (eritritol u otro)", "1/4 taza de nueces picadas", "Aceite de coco para untar"],steps:["Unta las manzanas con aceite de coco y espolvorea con canela y edulcorante.", "Coloca las manzanas en la cesta de la AirFryer.", "Cocina a 180°C durante unos 15 minutos o hasta que estén tiernas.", "Espolvorea con nueces picadas antes de servir."],tipText:""},
+{id:116,name:"Barras de cacahuete y chocolate",book:"50 Recetas 20min",cat:"Postre",servings:8,time:20,diff:"Fácil",ing:[{n:"mantequilla de mani",c:"C"},{n:"miel",c:"C"},{n:"avena",c:"O"},{n:"chocolate negro",c:"C"}],fullIng:["1 taza de mantequilla de maní natural", "1/4 taza de miel o jarabe de agave (o edulcorante apropiado)", "1/2 taza de avena arrollada (sin gluten si es necesario)", "1/4 taza de chocolate negro sin azúcar, derretido"],steps:["Mezcla la mantequilla de cacahuete, la miel y la avena arrollada hasta formar una masa.", "Presiona la mezcla en una bandeja para hornear forrada con papel vegetal.", "Cocina en una freidora de aire a 160°C durante unos 10 minutos, hasta que esté firme.", "Deja enfriar y extiende el chocolate derretido por encima.", "Corta en barras una vez que el chocolate se haya endurecido."],tipText:""},
+{id:117,name:"Chips de pera y canela",book:"50 Recetas 20min",cat:"Postre",servings:4,time:20,diff:"Fácil",ing:[{n:"pera",c:"F"},{n:"canela",c:"C"},{n:"edulcorante",c:"C"}],fullIng:["2 peras maduras, cortadas en rodajas finas", "1 cucharadita de canela molida", "1 cucharada de edulcorante (eritritol u otro)"],steps:["Mezcla las rodajas de pera con la canela y el edulcorante hasta que estén bien cubiertas.", "Coloca las rodajas en la cesta de la AirFryer en una sola capa.", "Cocina a 160°C durante unos 15 minutos o hasta que estén crujientes.", "Deja enfriar antes de servir."],tipText:""},
+{id:118,name:"Brownies de cacao y almendras",book:"50 Recetas 20min",cat:"Postre",servings:8,time:20,diff:"Medio",ing:[{n:"harina de almendras",c:"O"},{n:"cacao en polvo",c:"C"},{n:"edulcorante",c:"C"},{n:"huevos",c:"P"},{n:"aceite de coco",c:"C"},{n:"vainilla",c:"C"},{n:"polvo para hornear",c:"C"}],fullIng:["1 taza de harina de almendras", "1/2 taza de cacao en polvo sin azúcar", "1/2 taza de edulcorante (eritritol u otro)", "2 huevos", "1/4 taza de aceite de coco derretido", "1 cucharadita de extracto de vainilla", "1/2 cucharadita de polvo para hornear", "Una pizca de sal"],steps:["Mezcla todos los ingredientes hasta obtener una masa suave.", "Coloca la masa en un molde apto para tu AirFryer.", "Cocina a 180°C durante unos 10 minutos o hasta que al insertar un palillo en el centro, este salga limpio.", "Deja enfriar antes de cortar en cuadrados."],tipText:""},
+{id:119,name:"Bananos al horno con canela y nueces",book:"50 Recetas 20min",cat:"Postre",servings:4,time:15,diff:"Fácil",ing:[{n:"platano",c:"F"},{n:"canela",c:"C"},{n:"nueces",c:"O"},{n:"edulcorante",c:"C"},{n:"aceite de coco",c:"C"}],fullIng:["2 plátanos, cortados por la mitad a lo largo", "1 cucharadita de canela molida", "2 cucharadas de nueces picadas", "1 cucharada de edulcorante (eritritol u otro)", "Aceite de coco para pincelar"],steps:["Unta los plátanos con aceite de coco y espolvorea con canela y edulcorante.", "Coloca los plátanos en la cesta de la AirFryer.", "Cocina a 180°C durante unos 10 minutos o hasta que estén dorados y suaves.", "Espolvorea con nueces picadas antes de servir."],tipText:""},
+{id:120,name:"Piña a la parrilla con coco",book:"50 Recetas 20min",cat:"Postre",servings:4,time:15,diff:"Fácil",ing:[{n:"piña",c:"F"},{n:"coco rallado",c:"O"},{n:"edulcorante",c:"C"},{n:"aceite de coco",c:"C"}],fullIng:["1 piña pelada y cortada en rodajas", "2 cucharadas de coco rallado sin azúcar", "1 cucharada de edulcorante (eritritol u otro)", "Aceite de coco para pincelar"],steps:["Unta las rodajas de piña con aceite de coco y espolvorea con edulcorante.", "Coloca la piña en la cesta de la AirFryer.", "Cocina a 180°C durante unos 10 minutos o hasta que esté dorada y caramelizada.", "Espolvorea con coco rallado antes de servir."],tipText:""},
+{id:121,name:"Muffin de chocolate y coco",book:"50 Recetas 20min",cat:"Postre",servings:5,time:20,diff:"Fácil",ing:[{n:"harina de almendras",c:"O"},{n:"cacao en polvo",c:"C"},{n:"edulcorante",c:"C"},{n:"aceite de coco",c:"C"},{n:"huevos",c:"P"},{n:"coco rallado",c:"O"}],fullIng:["1/2 taza de harina de almendras", "1/4 taza de cacao en polvo sin azúcar", "1/4 taza de edulcorante natural (xilitol o eritritol)", "1/4 taza de aceite de coco derretido", "2 huevos", "1/4 taza de coco rallado sin azúcar"],steps:["Mezcla la harina de almendras, el cacao en polvo, el edulcorante, el aceite de coco y los huevos hasta obtener una masa homogénea.", "Incorpora el coco rallado.", "Vierte la masa en moldes para muffins que quepan en la freidora de aire.", "Cocina a 180°C durante 12-15 minutos."],tipText:""},
+
+{id:122,name:"Marinada de ajo negro y limón",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"aceite de oliva",c:"C"},{n:"oregano",c:"C"},{n:"pimienta",c:"C"},{n:"sal",c:"C"}],fullIng:["4 dientes de ajo machacados", "Jugo de 2 limones", "1 cda de aceite de oliva", "1 cdta de orégano seco", "1/2 cdta de pimienta negra molida", "Sal al gusto"],steps:["Mezcla todos los ingredientes hasta integrar. Cubre bien la proteína y refrigera. Funciona especialmente bien en muslos de pollo — el ajo se carameliza durante la cocción y forma una costra aromática natural."],tipText:"Si consigues ajo negro fermentado, úsalo en lugar del ajo normal — sabor dulce y profundo, sin el picante crudo."},
+{id:123,name:"Marinada tipo shawarma",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"aceite de oliva",c:"C"},{n:"limon",c:"F"},{n:"comino",c:"C"},{n:"curcuma",c:"C"},{n:"paprika ahumada",c:"C"},{n:"canela",c:"C"},{n:"cilantro en polvo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1 cda de aceite de oliva", "Jugo de 1 limón", "1 cdta de comino molido", "1 cdta de cúrcuma", "1 cdta de paprika ahumada", "1/2 cdta de", "canela molida", "1/2 cdta de", "cilantro en polvo", "Sal y pimienta"],steps:["Mezcla todo hasta formar una pasta aromática. La canela es la nota diferenciadora — no la omitas. Unta generosamente sobre el pollo en tiras o la res. Ideal para air fryer o sartén muy caliente."],tipText:"Esta marinada duplica su potencia si se deja toda la noche. Es la base perfecta para armar wraps con yogur y vegetales frescos."},
+{id:124,name:"Marinada teriyaki casera",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"salsa de soja",c:"C"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"aceite de sesamo",c:"C"},{n:"maicena",c:"C"}],fullIng:["3 cdas de salsa de soja baja en sodio", "1 cda de miel de abejas o panela raspada", "1 cdta de jengibre fresco rallado", "1 diente de ajo picado fino", "1 cdta de aceite de sésamo", "1 cdta de maicena"],steps:["Mezcla todos los ingredientes. La maicena es clave — espesa la marinada durante la cocción y crea el glaseado brillante característico del teriyaki. Para el salmón, basta con 20 minutos de marinado."],tipText:"Si no consigues aceite de sésamo, úsalo como aceite de acabado al servir — una sola gota encima cambia todo."},
+{id:125,name:"Marinada criolla colombiana",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:10,diff:"Fácil",ing:[{n:"hogao",c:"C"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"comino",c:"C"},{n:"color achiote",c:"C"},{n:"cilantro",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1/2 taza de hogao base (cebolla larga + tomate chonto sofritos)", "Jugo de 1 limón", "2 dientes de ajo molidos", "1 cdta de comino molido", "1/2 cdta de color (achiote)", "Cilantro fresco al gusto", "Sal y pimienta"],steps:["Licúa el hogao frío con el limón, ajo, comino, color y cilantro hasta obtener una marinada homogénea. Esta es la base de sabor de toda la cocina colombiana aplicada como marinada. Funciona en todo."],tipText:"El hogao ya tiene cocción previa, lo que hace que esta marinada penetre más rápido que las crudas. Con 1 hora es suficiente."},
+{id:126,name:"Marinada de naranja y chile",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"naranja",c:"F"},{n:"salsa de soja",c:"C"},{n:"ajo en polvo",c:"C"},{n:"comino",c:"C"},{n:"chile en polvo",c:"C"},{n:"aceite de oliva",c:"C"},{n:"sal",c:"C"}],fullIng:["Jugo de 2 naranjas", "1 cda de soja baja en sodio", "1 cdta de ajo en polvo", "1 cdta de comino", "1/2 cdta de chile en polvo o ají molido", "1 cdta de aceite de oliva", "Sal al gusto"],steps:["Mezcla todos los ingredientes. La naranja contiene bromelina y ácido cítrico que ablandan naturalmente las fibras musculares — ideal para cortes más duros. Para la arrachera o la falda de res es la marinada perfecta."],tipText:"Agrega 1 cdta de panela raspada si usas cortes muy magros — la caramelización compensa la falta de grasa."},
+{id:127,name:"Marinada de yogur y especias tandoori",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"yogur griego",c:"L"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"jengibre",c:"C"},{n:"garam masala",c:"C"},{n:"paprika",c:"C"},{n:"curcuma",c:"C"},{n:"sal",c:"C"}],fullIng:["150g de yogur griego natural", "1 cda de jugo de", "limón", "2 dientes de ajo rallados", "1 cdta de jengibre fresco rallado", "1 cdta de garam masala (o: comino +", "cilantro + cardamomo + canela)", "1 cdta de paprika", "1 cdta de cúrcuma", "Sal al gusto"],steps:["Mezcla todos los ingredientes hasta integrar. El yogur actúa como ablandador natural gracias a sus ácidos lácticos y además crea la costra característica anaranjada durante la cocción. Cubre bien y refrigera."],tipText:"Esta es posiblemente la marinada más versátil de esta guía — transforma completamente cualquier proteína magra que tiende a quedar seca."},
+{id:128,name:"Marinada de miso y sésamo",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"miso blanco",c:"C"},{n:"miel",c:"C"},{n:"salsa de soja",c:"C"},{n:"jengibre",c:"C"},{n:"aceite de sesamo",c:"C"},{n:"ajo",c:"V"}],fullIng:["2 cdas de pasta de miso blanco", "1 cda de miel", "1 cda de soja baja en sodio", "1 cdta de jengibre rallado", "1 cdta de aceite de sésamo", "1 diente de ajo rallado"],steps:["Mezcla todo hasta pasta uniforme. Unta directamente con cuchara o pincel — esta marinada es espesa por diseño. El miso blanco (shiro miso) lo consigues en tiendas asiáticas o grandes superficies en Colombia. También funciona el miso rojo pero con sabor más intenso."],tipText:"Esta marinada funciona excepcionalmente bien para tofu y berenjena — dos proteínas o vegetales que se benefician mucho de sabores umami intensos."},
+{id:129,name:"Marinada de chimichurri verde",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:10,diff:"Fácil",ing:[{n:"perejil",c:"V"},{n:"ajo",c:"V"},{n:"vinagre de vino",c:"C"},{n:"aceite de oliva",c:"C"},{n:"oregano",c:"C"},{n:"aji molido",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1 taza de perejil fresco picado fino", "4 dientes de ajo picados", "2 cdas de vinagre de vino o de manzana", "3 cdas de aceite de oliva", "1 cdta de orégano seco", "1/2 cdta de ají molido o chile en hojuelas", "Sal y pimienta"],steps:["Pica todo a mano muy fino o procesa brevemente — no debe quedar líquido, sino una pasta gruesa. Divide siempre en dos: la mitad para marinar, la otra mitad fresca para servir encima. Son dos sabores distintos del mismo preparado."],tipText:"En Colombia puedes usar cilantro en reemplazo o mezcla de perejil y cilantro — el chimichurri criollo tiene su propia identidad."},
+{id:130,name:"Marinada de ají amarillo y limón",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"aji amarillo",c:"C"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"aceite de oliva",c:"C"},{n:"cilantro",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 cdas de pasta de ají amarillo (o ají amarillo fresco licuado)", "Jugo de 2 limones", "1 diente de ajo", "1 cdta de aceite de oliva", "Cilantro fresco al gusto", "Sal y pimienta"],steps:["Licúa todos los ingredientes hasta marianda suave. El ají amarillo tiene un picante medio con notas frutales que no tienen ningún otro ají — es lo que le da identidad a la cocina peruana. Consíguelo en pasta en tiendas gourmet o mercados especializados en Colombia."],tipText:"Esta marinada en pollo asado al air fryer, servida con una salsa de ají amarillo fresca al lado, es de otro nivel."},
+{id:131,name:"Marinada jerk caribeña light",book:"Marinados y Salsas",cat:"Marinada",servings:1,time:5,diff:"Fácil",ing:[{n:"allspice",c:"C"},{n:"tomillo",c:"C"},{n:"canela",c:"C"},{n:"jengibre en polvo",c:"C"},{n:"ajo en polvo",c:"C"},{n:"vinagre de manzana",c:"C"},{n:"aceite de oliva",c:"C"},{n:"aji",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1 cdta de allspice molido (pimienta de Jamaica o pimienta gorda)", "1 cdta de tomillo seco", "1 cdta de canela", "1/2 cdta de jengibre en polvo", "1/2 cdta de ajo en polvo", "1 cda de vinagre de manzana", "1 cdta de aceite de oliva Ají o chile al gusto", "Sal y pimienta negra"],steps:["Mezcla todas las especias con el vinagre y el aceite formando una pasta. El allspice o pimienta gorda es el ingrediente que no tiene sustituto en esta receta — es la especia que unifica clavo, canela y nuez moscada en una sola. La consigues en tiendas de especias o mercados del centro en cualquier ciudad colombiana."],tipText:"Entre más tiempo marine, más intenso el sabor. Overnight con esta marinada y el pollo queda con el carácter del jerk auténtico jamaicano."},
+{id:132,name:"Salsa de yogur, ajo y limón",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:5,diff:"Fácil",ing:[{n:"yogur griego",c:"L"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"aceite de oliva",c:"C"},{n:"eneldo",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["200g de yogur griego natural", "1 diente de ajo rallado fino", "Jugo de 1 limón", "1 cda de aceite de oliva Eneldo o menta fresca picada", "Sal y pimienta blanca"],steps:["Mezcla todo y refrigera al menos 15 minutos antes de servir. El reposo es lo que integra el ajo crudo sin que pique agresivo. Esta salsa es el sustituto perfecto de cualquier aderezo comercial — crema de ajo, ranch, mayonesa de ajo."],tipText:"Agrega pepino rallado y escurrido para convertirla en tzatziki completo — ideal como acompañamiento de proteínas al estilo mediterráneo."},
+{id:133,name:"Salsa verde de palta y cilantro",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:5,diff:"Fácil",ing:[{n:"palta",c:"F"},{n:"cilantro",c:"V"},{n:"jalapeño",c:"V"},{n:"ajo",c:"V"},{n:"limon",c:"F"},{n:"agua",c:"C"},{n:"sal",c:"C"}],fullIng:["1 palta maduro", "1 taza de cilantro fresco", "1 jalapeño o ají verde (con o sin semillas según picante deseado)", "1 diente de ajo", "Jugo de 1 limón", "3-4 cdas de agua fría", "Sal al gusto"],steps:["Licúa todos los ingredientes hasta obtener una salsa fluida. El agua fría es lo que da la textura de salsa — sin ella queda guacamole. Esta no es guacamole: al licuarla con agua cambia completamente la consistencia y la hace versátil para bañar cualquier proteína."],tipText:"Sin el jalapeño o con las semillas retiradas es completamente suave — perfecta para niños o para quien no tolera el picante."},
+{id:134,name:"Hogao fitness",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:20,diff:"Fácil",ing:[{n:"tomate",c:"V"},{n:"cebolla larga",c:"V"},{n:"ajo",c:"V"},{n:"comino",c:"C"},{n:"color achiote",c:"C"},{n:"aceite de oliva",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["4 tomates chontos maduros en cubos", "4 tallos de cebolla larga picados", "2 dientes de ajo", "1 cdta de comino molido", "1 cdta de color (achiote)", "1 cda de aceite de oliva", "Sal y pimienta"],steps:["Sofríe la cebolla larga en aceite a fuego medio 5 minutos. Agrega el ajo y cocina 1 minuto. Incorpora el tomate, comino y color. Cocina a fuego bajo 15-20 minutos revolviendo ocasionalmente hasta que el tomate se deshaga y la salsa espese. Sazona y listo."],tipText:"Prepara en cantidad doble y refrigera hasta 5 días. El hogao frío también funciona perfecto como marinada base licuándolo con limón."},
+{id:135,name:"Salsa de maní satay",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:8,diff:"Fácil",ing:[{n:"mani",c:"C"},{n:"salsa de soja",c:"C"},{n:"limon",c:"F"},{n:"miel",c:"C"},{n:"jengibre",c:"C"},{n:"ajo",c:"V"},{n:"chile en hojuelas",c:"C"}],fullIng:["3 cdas de maní natural sin azúcar (molido o en trozos)", "1 cda de soja baja en sodio", "1 cda de jugo de limón", "1 cdta de miel", "1 cdta de jengibre rallado", "1 diente de ajo rallado", "1/2 cdta de chile en hojuelas", "2-3 cdas de agua caliente para ajustar consistencia"],steps:["Mezcla todos los ingredientes y agrega agua caliente poco a poco hasta obtener una salsa que caiga del cucharón pero no esté aguada. Sirve caliente o a temperatura ambiente."],tipText:"Usa maní natural sin azúcar añadida — la crema de maní comercial azucarada cambia el perfil nutricional completamente."},
+{id:136,name:"Chimichurri rojo",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:10,diff:"Fácil",ing:[{n:"perejil",c:"V"},{n:"pimenton rojo asado",c:"V"},{n:"ajo",c:"V"},{n:"vinagre de vino tinto",c:"C"},{n:"aceite de oliva",c:"C"},{n:"paprika ahumada",c:"C"},{n:"chile en hojuelas",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1/2 taza de perejil fresco picado", "1/4 taza de pimentón rojo asado o tomate seco", "3 dientes de ajo", "2 cdas de vinagre de vino tinto", "3 cdas de aceite de oliva", "1 cdta de paprika ahumada", "1/2 cdta de chile en hojuelas", "Sal y pimienta"],steps:["Procesa brevemente — debe quedar con textura, no completamente liso. La paprika ahumada es lo que lo diferencia del chimichurri verde. Ideal para acompañar carnes rojas y cerdo."],tipText:"El pimentón rojo asado lo puedes hacer en el air fryer 12 minutos a 200°C — intensifica el dulzor y el ahumado."},
+{id:137,name:"Salsa criolla colombiana fresca",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:10,diff:"Fácil",ing:[{n:"tomate",c:"V"},{n:"cebolla morada",c:"V"},{n:"cilantro",c:"V"},{n:"limon",c:"F"},{n:"aceite de oliva",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"aji",c:"C"}],fullIng:["2 tomates chontos en cubos pequeños", "1/2 cebolla morada en brunoise fino", "1 cda de cilantro picado", "Jugo de 1 limón", "1 cdta de aceite de oliva", "Sal y pimienta Ají al gusto (opcional)"],steps:["Mezcla todo y deja reposar 10 minutos antes de servir — el limón y la sal \"curan\" ligeramente la cebolla y la toronja. No cocines esta salsa: su valor está en lo fresco. Se come el mismo día que se prepara."],tipText:"Cortar la cebolla muy fina y lavarla 1 minuto bajo agua fría antes de mezclar elimina el amargor sin perder la textura."},
+{id:138,name:"Salsa de mango y chile",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:8,diff:"Fácil",ing:[{n:"mango",c:"F"},{n:"cebolla morada",c:"V"},{n:"jalapeño",c:"V"},{n:"limon",c:"F"},{n:"cilantro",c:"V"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["1 mango tommy maduro en cubos pequeños", "1/2 cebolla morada en brunoise", "1 jalapeño o ají picado fino", "Jugo de 1 limón", "Cilantro fresco al gusto", "Sal y pimienta"],steps:["Mezcla todo suavemente. No licúes — la textura en cubos es lo que define esta salsa. El contraste entre el mango dulce y el ají picante es la firma. Sirve fría, como si fuera una salsa-ensalada."],tipText:"Con mango verde en lugar de maduro obtienes una versión más ácida y menos dulce — perfecta para pescados con marinadas fuertes."},
+{id:139,name:"Salsa de ají panka y limón",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:8,diff:"Fácil",ing:[{n:"aji panka",c:"C"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"aceite de oliva",c:"C"},{n:"comino",c:"C"},{n:"sal",c:"C"},{n:"pimienta",c:"C"}],fullIng:["2 cdas de pasta de ají panka (o paprika ahumada + ají seco en polvo)", "Jugo de 1 limón", "1 diente de ajo rallado", "1 cda de aceite de oliva", "1 cdta de comino", "Sal y pimienta"],steps:["Mezcla todos los ingredientes. El ají panka es ahumado y poco picante — es la base del anticucho peruano y la causa rellena. Si no lo consigues, la combinación de paprika ahumada y un toque de ají molido lo aproxima bastante."],tipText:"Agrega 1 cda de yogur griego para suavizarla y darle cremosidad sin grasa adicional."},
+{id:140,name:"Salsa tahini con limón y ajo",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:8,diff:"Fácil",ing:[{n:"tahini",c:"C"},{n:"limon",c:"F"},{n:"ajo",c:"V"},{n:"agua",c:"C"},{n:"sal",c:"C"},{n:"perejil",c:"V"}],fullIng:["3 cdas de tahini (pasta de ajonjolí)", "Jugo de 1 limón", "1 diente de ajo rallado", "3-4 cdas de agua fría", "Sal al gusto", "Perejil o cilantro picado para servir"],steps:["Mezcla el tahini con el limón — la mezcla se pondrá espesa primero, es normal. Agrega el agua fría cucharada por cucharada hasta consistencia que fluye. Agrega el ajo y la sal. El tahini lo consigues en tiendas naturistas, árabes o en grandes superficies como Éxito o Jumbo."],tipText:"Esta salsa es la que más eleva un bowl de vegetales simples. Con un hilo de tahini encima, cualquier combinación de vegetales asados se convierte en un plato completo."},
+{id:141,name:"Salsa de ajo rostizado",book:"Marinados y Salsas",cat:"Salsa",servings:1,time:25,diff:"Fácil",ing:[{n:"ajo",c:"V"},{n:"aceite de oliva",c:"C"},{n:"limon",c:"F"},{n:"yogur griego",c:"L"},{n:"sal",c:"C"},{n:"pimienta",c:"C"},{n:"romero",c:"C"}],fullIng:["1 cabeza de ajo entera", "1 cda de aceite de oliva", "Jugo de 1/2 limón", "2 cdas de yogur griego", "Sal y pimienta", "Opcional: romero o tomillo"],steps:["Corta la parte superior de la cabeza de ajo para exponer los dientes. Rocía con aceite y cocina en el air fryer a 180°C por 20-25 minutos hasta que los dientes estén dorados y blandos. Exprímelos fuera de la piel, machácalos y mezcla con yogur, limón y sal. Queda una crema untuosa con sabor dulce y profundo, sin el picante del ajo crudo."],tipText:"El ajo rostizado pierde completamente su picante y desarrolla un sabor caramelizado que no tiene comparación con el ajo crudo. Prepara en batch — dura 1 semana en nevera y sirve para todo."}
+];
+
+const MEAL_TYPE_MAP = {
+  "Desayuno": "Desayuno",
+  "Snack": "Snack",
+  "Postre": "Postre",
+  "Marinada": "Salsa",
+  "Salsa": "Salsa",
+  "Pollo": "Fuerte",
+  "Carnes": "Fuerte",
+  "Mariscos": "Fuerte",
+  "Vegetariano": "Fuerte"
+};
+const MEAL_TYPE_LABEL = {
+  "Desayuno": "Desayuno",
+  "Snack": "Snack / entrada",
+  "Fuerte": "Plato fuerte",
+  "Postre": "Postre",
+  "Salsa": "Salsas y marinados"
+};
+const MEAL_TYPE_ORDER = ["Desayuno","Snack","Fuerte","Postre","Salsa"];
+
+for(const r of RECIPES){
+  r._n = norm(r.name);
+  r._ingTok = r.ing.map(i=>tokens(i.n));
+  r.mealType = MEAL_TYPE_MAP[r.cat] || "Fuerte";
+}
+
+function isStaple(ingName){
+  const n = norm(ingName);
+  return STAPLES.some(s=>n===norm(s));
+}
+
+const haveMealFilters = new Set();
+const wantMealFilters = new Set();
+
+function buildFilterRow(containerId, filterSet, onChangeFn){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = MEAL_TYPE_ORDER.map(t=>
+    `<div class="filter-chip" data-type="${t}">${MEAL_TYPE_LABEL[t]}</div>`
+  ).join("");
+  el.querySelectorAll(".filter-chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      const t = chip.dataset.type;
+      if(filterSet.has(t)){ filterSet.delete(t); chip.classList.remove("on"); }
+      else { filterSet.add(t); chip.classList.add("on"); }
+      onChangeFn();
+    });
+  });
+}
+
+function parseUserIngredients(raw){
+  return raw.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
+}
+
+function ingredientWeight(c){ return c==="C" ? 0.4 : 1; }
+
+function matchIngredient(userTokList, ingTokens){
+  for(const ut of userTokList){
+    for(const it of ingTokens){
+      if(ut===it) return true;
+      if(ut.length>=4 && it.length>=4 && (ut.includes(it)||it.includes(ut))) return true;
+    }
+  }
+  return false;
+}
+
+const QUICK = ["pechuga de pollo","huevos","ajo","cebolla","limón","tomate","queso","papa"];
+const chipRow = document.getElementById("quick-chips");
+QUICK.forEach(q=>{
+  const c = document.createElement("div");
+  c.className = "chip";
+  c.textContent = "+ " + q;
+  c.onclick = ()=>{
+    const box = document.getElementById("have-input");
+    box.value = box.value ? box.value.replace(/\s*$/,"") + ", " + q : q;
+  };
+  chipRow.appendChild(c);
+});
+
+buildFilterRow("have-filter-row", haveMealFilters, ()=>{
+  if(document.getElementById("have-input").value.trim()) runHaveSearch();
+});
+buildFilterRow("want-filter-row", wantMealFilters, ()=>{
+  if(document.getElementById("want-input").value.trim()) runWantSearch();
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+  });
+});
+
+function dialColor(pct){
+  if(pct>=75) return "#6E8B5A";
+  if(pct>=45) return "#E9A722";
+  return "#D6572B";
+}
+function buildDial(pct){
+  const col = dialColor(pct);
+  return `<div class="dial" style="background: conic-gradient(${col} ${pct*3.6}deg, ${col}22 0deg);">
+    <div class="dial-inner"><b>${pct}%</b><small>match</small></div>
+  </div>`;
+}
+
+function runHaveSearch(){
+  const raw = document.getElementById("have-input").value.trim();
+  const resultsEl = document.getElementById("have-results");
+  if(!raw){
+    resultsEl.innerHTML = `<div class="empty-msg">Escribe al menos un par de ingredientes para empezar.</div>`;
+    return;
+  }
+  const items = parseUserIngredients(raw);
+  const userTokList = items.map(i=>tokens(i));
+
+  const pool = haveMealFilters.size ? RECIPES.filter(r=>haveMealFilters.has(r.mealType)) : RECIPES;
+
+  const scored = pool.map(r=>{
+    let matched = [], missing = [];
+    r.ing.forEach((ing,idx)=>{
+      const found = matchIngredient(
+        [].concat(...userTokList),
+        r._ingTok[idx]
+      );
+      if(found) matched.push(ing); else missing.push(ing);
+    });
+    const totalW = r.ing.reduce((a,i)=>a+ingredientWeight(i.c),0);
+    const matchedW = matched.reduce((a,i)=>a+ingredientWeight(i.c),0);
+    const pct = Math.round((matchedW/totalW)*100);
+    const essentialMissing = missing.filter(m=>!isStaple(m.n));
+    return {r, matched, missing, essentialMissing, pct};
+  }).filter(s=>s.pct>0);
+
+  scored.sort((a,b)=> b.pct - a.pct || a.essentialMissing.length - b.essentialMissing.length);
+
+  const top = scored.slice(0,14);
+
+  if(!top.length){
+    resultsEl.innerHTML = `<div class="empty-msg">No encontré coincidencias${haveMealFilters.size?" con ese tipo de comida":""}. Intenta con ingredientes más generales, como "pollo" o "papa", o quita algún filtro.</div>`;
+    return;
+  }
+
+  let html = `<div class="result-banner">Mejores opciones para ti</div>`;
+  html += `<div class="result-sub">Ordenadas de mayor a menor compatibilidad — no necesitas tener el 100% de la lista, solo lo esencial.</div>`;
+  html += `<div class="recipe-list">` + top.map(s=>renderHaveCard(s)).join("") + `</div>`;
+  resultsEl.innerHTML = html;
+}
+
+function renderHaveCard(s){
+  const r = s.r;
+  const haveNames = s.matched.map(i=>i.n).join(", ") || "—";
+  const missNames = s.essentialMissing.map(i=>i.n).join(", ");
+  let why = "";
+  if(s.essentialMissing.length===0) why = "Tienes todo lo que pide esta receta, cero compras adicionales.";
+  else if(s.essentialMissing.length<=2) why = `Solo te faltan ${s.essentialMissing.length} ingrediente(s) clave: compra mínima.`;
+  else if(s.pct>=45) why = `Buena opción: cubres la mayoría, te faltan ${s.essentialMissing.length} ingredientes.`;
+  else why = `Coincide en algo, pero necesitarías comprar bastante (${s.essentialMissing.length} ingredientes).`;
+
+  return `<div class="recipe-card">
+    ${buildDial(s.pct)}
+    <div class="recipe-body">
+      <div class="recipe-title-row">
+        <p class="recipe-title">${r.name}</p>
+        <span class="recipe-meta">${r.servings} porciones &middot; ${r.time} min &middot; ${r.diff}</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag tag-book">${r.book}</span>
+        <span class="tag tag-cat">${r.cat}</span>
+      </div>
+      <div class="have-list"><b>Ya tienes:</b> <span class="ok-word">${haveNames}</span></div>
+      ${missNames ? `<div class="miss-list"><b>Te falta:</b> <span class="miss-word">${missNames}</span></div>` : ""}
+      <div class="why">${why}</div>
+      <button class="recipe-toggle-btn" onclick="toggleFullRecipe(${r.id}, this)">Ver receta completa ▾</button>
+      <div class="full-recipe-slot" id="full-slot-${r.id}"></div>
+    </div>
+  </div>`;
+}
+
+function toggleFullRecipe(id, btn){
+  const slot = document.getElementById("full-slot-"+id);
+  const isOpen = slot.classList.contains("open");
+  if(isOpen){
+    slot.classList.remove("open");
+    slot.innerHTML = "";
+    btn.textContent = "Ver receta completa ▾";
+  } else {
+    const r = RECIPES.find(x=>x.id===id);
+    const instanceId = "have-"+id;
+    slot.innerHTML = renderFullRecipeBlock(r, r.servings, instanceId);
+    slot.classList.add("open");
+    btn.textContent = "Ocultar receta ▴";
+  }
+}
+
+const CONTINUOUS_UNIT_RE = /^(tazas?|cucharadas?|cdas?|cucharaditas?|cdtas?|gramos?|g\b|kg|kilos?|kilogramos?|mililitros?|ml\b|litros?|l\b|latas?|pizcas?|onzas?|libras?|lb\b)/i;
+const NEVER_SCALE_UNIT_RE = /^(cm|mm|minutos?|min\b|horas?|hora\b|grados?|°c|°f)/i;
+const QTY_RE = /(?<![a-zA-Z0-9])(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)/g;
+
+function parseQtyToken(tok){
+  tok = tok.trim();
+  if(tok.includes('/')){
+    const parts = tok.split(/\s+/);
+    if(parts.length===2){
+      const whole = parseFloat(parts[0]);
+      const fracParts = parts[1].split('/');
+      return whole + (Number(fracParts[0])/Number(fracParts[1]));
+    }
+    const fracParts = tok.split('/');
+    return Number(fracParts[0])/Number(fracParts[1]);
+  }
+  return parseFloat(tok.replace(',','.'));
+}
+
+function formatQty(value, discrete){
+  if(discrete){
+    return String(Math.max(1, Math.round(value)));
+  }
+  if(value <= 0) return "0";
+  const whole = Math.floor(value);
+  const frac = value - whole;
+  const fracOptions = [[0.125,'1/8'],[0.25,'1/4'],[0.333,'1/3'],[0.5,'1/2'],[0.667,'2/3'],[0.75,'3/4'],[0.875,'7/8']];
+  if(frac < 0.06){
+    return whole===0 ? (Math.round(value*10)/10).toString() : String(whole);
+  }
+  let bestDiff = 0.07, bestLabel = null;
+  for(const [v,label] of fracOptions){
+    const d = Math.abs(frac-v);
+    if(d<bestDiff){ bestDiff=d; bestLabel=label; }
+  }
+  if(bestLabel){
+    return whole>0 ? `${whole} ${bestLabel}` : bestLabel;
+  }
+  const rounded = Math.round(value*10)/10;
+  return String(rounded);
+}
+
+function scaleIngredientLine(line, ratio){
+  if(Math.abs(ratio-1)<0.001) return line;
+  const parens = [];
+  let protectedLine = line.replace(/\([^)]*\)/g, (m)=>{
+    parens.push(m);
+    return "\u0001\u0002";
+  });
+  protectedLine = protectedLine.replace(QTY_RE, (match, _group, offset, fullStr)=>{
+    const after = fullStr.slice(offset+match.length, offset+match.length+20).trim();
+    if(NEVER_SCALE_UNIT_RE.test(after)) return match;
+    const isContinuous = CONTINUOUS_UNIT_RE.test(after);
+    const val = parseQtyToken(match) * ratio;
+    return formatQty(val, !isContinuous);
+  });
+  let pi = 0;
+  protectedLine = protectedLine.replace(/\u0001\u0002/g, ()=>parens[pi++]);
+  return protectedLine;
+}
+
+function scaleIngredientList(list, ratio){
+  return list.map(line=>scaleIngredientLine(line, ratio));
+}
+
+function updateServings(instanceId, recipeId, newVal){
+  const r = RECIPES.find(x=>x.id===recipeId);
+  newVal = Math.max(1, Math.min(30, Math.round(newVal)||1));
+  const input = document.getElementById("serv-input-"+instanceId);
+  if(input) input.value = newVal;
+  const ratio = newVal / r.servings;
+  const scaledIng = scaleIngredientList(r.fullIng, ratio);
+  const listEl = document.getElementById("ing-list-"+instanceId);
+  if(listEl) listEl.innerHTML = scaledIng.map(i=>`<li>${i}</li>`).join("");
+  const badgeEl = document.getElementById("scale-badge-"+instanceId);
+  if(badgeEl) badgeEl.innerHTML = ratio!==1 ? `<span class="scaled-badge">ajustado para ${newVal} ${newVal===1?"persona":"personas"}</span>` : "";
+}
+
+function adjustServings(instanceId, recipeId, delta){
+  const input = document.getElementById("serv-input-"+instanceId);
+  const cur = parseInt(input.value)||1;
+  updateServings(instanceId, recipeId, cur+delta);
+}
+
+function onServingsInputChange(instanceId, recipeId){
+  const input = document.getElementById("serv-input-"+instanceId);
+  updateServings(instanceId, recipeId, parseInt(input.value)||1);
+}
+
+function renderFullRecipeBlock(r, desiredServings, instanceId){
+  desiredServings = desiredServings || r.servings;
+  const isBatchType = (r.cat==="Marinada" || r.cat==="Salsa");
+  const ratio = desiredServings / r.servings;
+  const scaledIng = isBatchType ? r.fullIng : scaleIngredientList(r.fullIng, ratio);
+  const ingHtml = scaledIng.map(i=>`<li>${i}</li>`).join("");
+  const stepsHtml = r.steps.map(s=>`<li>${s}</li>`).join("");
+  const tipHtml = r.tipText ? `<div class="full-tip"><b>Tip:</b> ${r.tipText}</div>` : "";
+
+  const servingsControl = isBatchType ? "" : `<div class="servings-adjust">
+    <span class="servings-label">Cocinando para</span>
+    <div class="servings-stepper">
+      <button type="button" onclick="adjustServings('${instanceId}',${r.id},-1)" aria-label="Menos personas">&minus;</button>
+      <input type="number" min="1" max="30" value="${desiredServings}" id="serv-input-${instanceId}" onchange="onServingsInputChange('${instanceId}',${r.id})">
+      <button type="button" onclick="adjustServings('${instanceId}',${r.id},1)" aria-label="Más personas">+</button>
+    </div>
+    <span class="servings-note">${desiredServings===1?"persona":"personas"} &middot; receta original: ${r.servings} ${r.servings===1?"porción":"porciones"}</span>
+  </div>`;
+
+  return `<div class="full-recipe">
+    ${servingsControl}
+    <div class="full-recipe-grid">
+      <div class="full-recipe-col">
+        <h4>Ingredientes <span id="scale-badge-${instanceId}">${!isBatchType && ratio!==1 ? `<span class="scaled-badge">ajustado para ${desiredServings} ${desiredServings===1?"persona":"personas"}</span>`:""}</span></h4>
+        <ul class="full-ing-list" id="ing-list-${instanceId}">${ingHtml}</ul>
+      </div>
+      <div class="full-recipe-col">
+        <h4>Preparación</h4>
+        <ol class="full-steps-list">${stepsHtml}</ol>
+        ${tipHtml}
+      </div>
+    </div>
+    ${isBatchType ? "" : `<div class="scale-disclaimer">Los tiempos y temperaturas de cocción no cambian con la cantidad — si haces mucho más, cocina en tandas para que no se amontone en la canasta.</div>`}
+  </div>`;
+}
+
+function runWantSearch(){
+  const raw = norm(document.getElementById("want-input").value.trim());
+  const resultsEl = document.getElementById("want-results");
+  if(!raw){
+    resultsEl.innerHTML = `<div class="empty-msg">Escribe un plato o un ingrediente principal para buscar.</div>`;
+    return;
+  }
+  const toks = tokens(raw);
+  const pool = wantMealFilters.size ? RECIPES.filter(r=>wantMealFilters.has(r.mealType)) : RECIPES;
+
+  let matches = pool.filter(r => r._n.includes(raw) || toks.some(t=>r._n.includes(t)));
+  if(!matches.length){
+    matches = pool.filter(r => r._ingTok.some(ingToks=>toks.some(t=>ingToks.some(it=>it.includes(t)||t.includes(it)))));
+  }
+
+  if(!matches.length){
+    resultsEl.innerHTML = `<div class="empty-msg">No encontré ese plato${wantMealFilters.size?" en ese tipo de comida":""}. Prueba con "pollo", "pescado", "papa", "postre", "salsa", o quita algún filtro.</div>`;
+    return;
+  }
+
+  if(matches.length===1){
+    resultsEl.innerHTML = renderShoppingList(matches[0]);
+    return;
+  }
+
+  let html = `<div class="result-banner">Encontré <span>${matches.length}</span> opciones parecidas</div>`;
+  html += `<div class="match-search-list">` + matches.slice(0,20).map(r=>
+    `<div class="match-item" onclick="selectWantRecipe(${r.id})" id="match-${r.id}">
+      <div>
+        <div class="match-item-name">${r.name}</div>
+        <div class="match-item-meta">${r.book} &middot; ${r.cat} &middot; ${r.servings} porciones &middot; ${r.time} min</div>
+      </div>
+    </div>`).join("") + `</div>`;
+  html += `<div id="want-detail"></div>`;
+  resultsEl.innerHTML = html;
+}
+
+function selectWantRecipe(id){
+  document.querySelectorAll(".match-item").forEach(el=>el.classList.remove("selected"));
+  const el = document.getElementById("match-"+id);
+  if(el) el.classList.add("selected");
+  const r = RECIPES.find(x=>x.id===id);
+  document.getElementById("want-detail").innerHTML = renderShoppingList(r);
+}
+
+function renderShoppingList(r){
+  const buy = r.ing.filter(i=>!isStaple(i.n));
+  const grouped = {P:[],V:[],F:[],L:[],C:[],O:[]};
+  buy.forEach(i=>grouped[i.c].push(i.n));
+
+  const order = ["P","V","F","L","C","O"];
+  const catsHtml = order.map(k=>{
+    const items = grouped[k];
+    return `<div class="shop-cat ${items.length?"":"empty"}">
+      <h4>${CAT_LABEL[k]}</h4>
+      ${items.length ? `<ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul>` : `<div style="font-size:13px;color:var(--ink-soft);">Nada aquí</div>`}
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="result-banner">Necesitas comprar <span>para ${r.name}</span></div>
+    <div class="card" style="margin-bottom:8px;">
+      <div class="tag-row" style="margin-bottom:14px;">
+        <span class="tag tag-book">${r.book}</span>
+        <span class="tag tag-cat">${r.cat}</span>
+        <span class="recipe-meta">&nbsp;${r.servings} porciones &middot; ${r.time} min &middot; ${r.diff}</span>
+      </div>
+      <div class="shop-grid">${catsHtml}</div>
+      <div class="why" style="margin-top:16px;">Sal, pimienta, aceite y azúcar se asumen disponibles en casa y no están en esta lista.</div>
+    </div>
+    <div class="result-banner" style="margin-top:26px;">Receta completa</div>
+    <div class="card">${renderFullRecipeBlock(r, r.servings, "want-"+r.id)}</div>`;
+}
+</script>
+</body>
+</html>
